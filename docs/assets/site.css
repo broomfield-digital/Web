@@ -406,6 +406,73 @@ img {
   margin-block-start: 0.5rem;
 }
 
+.context-badge {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-self: start;
+  align-items: center;
+  gap: 0.875rem;
+  margin-block-start: 0.75rem;
+  padding: 0.625rem 1.125rem 0.625rem 0.75rem;
+  border: 1px solid #d5c9ba;
+  border-radius: 0.625rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  max-inline-size: 34rem;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.context-badge:hover, .context-badge:focus-visible {
+  border-color: var(--rule-strong);
+  background: var(--surface);
+  outline: none;
+}
+
+.article-hero .context-badge {
+  margin-block-start: 1.25rem;
+  border-color: var(--rule);
+  background: var(--panel);
+}
+
+.article-hero .context-badge:hover, .article-hero .context-badge:focus-visible {
+  border-color: #c2bcb0;
+  background: #eeebe3;
+}
+
+.context-badge img {
+  inline-size: 3.25rem;
+  block-size: auto;
+}
+
+.context-badge-text {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.context-badge-kicker {
+  color: var(--clay-deep);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.context-badge-title {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.context-badge-sub {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
 .feature-facts {
   padding: clamp(1.25rem, 2.25vw, 1.75rem);
   border: 1px solid #d5c9ba;
@@ -687,11 +754,27 @@ img {
 }
 
 .explore-kicker {
+  display: block;
   color: var(--clay-deep);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+  line-height: 1.35;
   text-transform: uppercase;
+}
+
+.explore-tile-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.explore-tile-logo {
+  inline-size: 2.35rem;
+  block-size: auto;
+  margin-block: -0.45rem;
+  flex-shrink: 0;
 }
 
 .explore-heading {
