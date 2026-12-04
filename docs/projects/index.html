@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f5">
+    <title>Projects — Broomfield Digital</title>
+    <meta
+      name="description"
+      content="Research engineering, atmospheric modeling, and numerical methods projects from Broomfield Digital, including MPAS-LARC and the Fast ODE Solver for Atmospheric Chemistry."
+    >
+    <link rel="icon" type="image/svg+xml" href="../assets/wave.svg">
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="masthead page-width">
+        <nav class="section-links" aria-label="Primary navigation">
+          <a class="pill" href="./index.html" aria-current="page">Projects</a>
+          <details class="dropdown">
+            <summary class="pill">Work</summary>
+            <div class="dropdown-panel">
+              <a href="../index.html#featured">Featured</a>
+              <a href="./index.html">All projects</a>
+              <a href="mpas-larc/index.html">MPAS-LARC</a>
+              <a href="fast-ode/index.html">Fast ODE Solver</a>
+            </div>
+          </details>
+          <details class="dropdown">
+            <summary class="pill">Resources</summary>
+            <div class="dropdown-panel">
+              <a href="../index.html#explore">Explore</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
+              <a href="#index">Page index</a>
+            </div>
+          </details>
+        </nav>
+
+        <a class="brand" href="../index.html" aria-label="Broomfield Digital home">
+          <img src="../assets/wave.svg" width="48" height="48" alt="">
+        </a>
+
+        <div class="header-tools">
+          <details class="dropdown">
+            <summary class="pill">Company</summary>
+            <div class="dropdown-panel">
+              <a href="../index.html">Home</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
+              <a href="#index">Page index</a>
+            </div>
+          </details>
+          <details class="dropdown">
+            <summary class="menu-toggle" aria-label="Page menu">
+              <span class="menu-icon" aria-hidden="true"></span>
+            </summary>
+            <nav class="dropdown-panel" aria-label="Page menu">
+              <a href="../index.html">Home</a>
+              <a href="./index.html" aria-current="page">Projects</a>
+              <a href="mpas-larc/index.html">MPAS-LARC</a>
+              <a href="fast-ode/index.html">Fast ODE Solver</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
+              <a href="#index">Index</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-width" id="main" tabindex="-1">
+      <header class="page-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Projects</span>
+        </nav>
+        <p class="eyebrow">Work</p>
+        <h1>Projects</h1>
+        <p class="page-lead">
+          Focused software and modeling projects in atmospheric physics, stiff chemical kinetics,
+          aerosol radiative transfer, and reproducible scientific evaluation. Each page documents
+          what a system does, how it is built, what experiments show, and where open limitations
+          remain.
+        </p>
+      </header>
+
+      <section class="project-list" aria-label="Project directory">
+        <article class="project-row">
+          <div class="project-row-meta">
+            <span class="card-tag">Atmospheric Modeling</span>
+            <span>Active · December 2026</span>
+          </div>
+          <div class="project-row-body">
+            <h2><a href="mpas-larc/index.html">MPAS-LARC</a></h2>
+            <p class="project-row-expansion">
+              Model for Prediction Across Scales — Langley Aerosol, Radiation, and Clouds
+            </p>
+            <p class="project-row-summary">
+              Satellite-constrained global aerosol modeling, conservative regridding, and
+              provenance-tracked diagnostics built around Broomfield Digital's public
+              <code>MPAS-GOCART2G</code> fork of the U.S. National Science Foundation National
+              Center for Atmospheric Research (NSF NCAR) Model for Prediction Across
+              Scales–Atmosphere (MPAS-A) coupled with the second-generation Goddard Chemistry
+              Aerosol Radiation and Transport (GOCART-2G) module. The workflow constrains
+              tropospheric Aerosol Optical Depth (AOD) using Moderate Resolution Imaging
+              Spectroradiometer (MODIS) and Visible Infrared Imaging Radiometer Suite (VIIRS)
+              retrievals and explores a potential application to the National Aeronautics and Space
+              Administration (NASA) Clouds and the Earth's Radiant Energy System (CERES) Surface and
+              Atmosphere Radiation Budget (SARB).
+            </p>
+            <div class="project-row-links">
+              <a href="mpas-larc/index.html">Read project overview</a>
+              <a href="https://github.com/broomfield-digital/MPAS-GOCART2G" rel="noopener noreferrer">MPAS-GOCART2G fork on GitHub</a>
+              <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer">NASA CERES portal</a>
+            </div>
+          </div>
+          <div>
+            <a class="button button-secondary" href="mpas-larc/index.html">Read →</a>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-row-meta">
+            <span class="card-tag">Numerical Methods</span>
+            <span>Preprint · November 2026</span>
+          </div>
+          <div class="project-row-body">
+            <h2><a href="fast-ode/index.html">Fast ODE Solver for Atmospheric Chemistry</a></h2>
+            <p class="project-row-expansion">
+              Three-Stage Rosenbrock (ROS3) Integration with Söderlind H211b Control and Retained,
+              Quantized Steps
+            </p>
+            <p class="project-row-summary">
+              An adaptive Ordinary Differential Equation (ODE) solver for operator-split atmospheric
+              chemistry that retains step proposals and Söderlind H211b filter history across
+              host-model intervals, quantizes steps to interval divisors, and aligns absolute
+              tolerance to the accuracy concentration floor. Benchmarked against restarting ROS3
+              and backward Euler baselines across eleven Model for Ozone and Related Chemical
+              Tracers, Troposphere–Stratosphere Version 1 (MOZART-TS1) scenarios, it cuts
+              arithmetic work by roughly two thirds at 0.1% pooled and 1% per-species
+              root-mean-square (RMS) relative error.
+            </p>
+            <div class="project-row-links">
+              <a href="fast-ode/index.html">Read project overview</a>
+              <a href="https://doi.org/10.22541/essoar.15012147/v1" rel="noopener noreferrer">Earth and Space Science (ESS) Open Archive preprint</a>
+              <a href="https://github.com/davidfillmore/Fast-ODE-Atmospheric-Chem" rel="noopener noreferrer">Reference code on GitHub</a>
+              <a href="https://github.com/broomfield-digital/TurboMICM" rel="noopener noreferrer">TurboMICM fork</a>
+            </div>
+          </div>
+          <div>
+            <a class="button button-secondary" href="fast-ode/index.html">Read →</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="index" tabindex="-1">
+      <div class="footer-layout page-width">
+        <a class="brand" href="../index.html" aria-label="Broomfield Digital home">
+          <img src="../assets/wave.svg" width="48" height="48" alt="">
+        </a>
+        <nav class="footer-links" aria-label="Page index">
+          <a href="../index.html">Home</a>
+          <a href="./index.html" aria-current="page">Projects</a>
+          <a href="mpas-larc/index.html">MPAS-LARC</a>
+          <a href="fast-ode/index.html">Fast ODE Solver</a>
+          <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

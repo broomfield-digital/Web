@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf9f5">
+    <title>MPAS-LARC — Broomfield Digital</title>
+    <meta
+      name="description"
+      content="MPAS-LARC: satellite-constrained global aerosol modeling, conservative regridding, and verification built on Broomfield Digital's MPAS-GOCART2G fork as a potential application for NASA CERES SARB."
+    >
+    <link rel="icon" type="image/svg+xml" href="../../assets/wave.svg">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <script src="../../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="masthead page-width">
+        <nav class="section-links" aria-label="Primary navigation">
+          <a class="pill" href="../index.html">Projects</a>
+          <details class="dropdown">
+            <summary class="pill">Work</summary>
+            <div class="dropdown-panel">
+              <a href="../../index.html#featured">Featured</a>
+              <a href="../index.html">All projects</a>
+              <a href="./index.html" aria-current="page">MPAS-LARC</a>
+              <a href="../fast-ode/index.html">Fast ODE Solver</a>
+            </div>
+          </details>
+          <details class="dropdown">
+            <summary class="pill">Resources</summary>
+            <div class="dropdown-panel">
+              <a href="../../index.html#explore">Explore</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
+              <a href="#index">Page index</a>
+            </div>
+          </details>
+        </nav>
+
+        <a class="brand" href="../../index.html" aria-label="Broomfield Digital home">
+          <img src="../../assets/wave.svg" width="48" height="48" alt="">
+        </a>
+
+        <div class="header-tools">
+          <details class="dropdown">
+            <summary class="pill">Company</summary>
+            <div class="dropdown-panel">
+              <a href="../../index.html">Home</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
+              <a href="#index">Page index</a>
+            </div>
+          </details>
+          <details class="dropdown">
+            <summary class="menu-toggle" aria-label="Page menu">
+              <span class="menu-icon" aria-hidden="true"></span>
+            </summary>
+            <nav class="dropdown-panel" aria-label="Page menu">
+              <a href="../../index.html">Home</a>
+              <a href="../index.html">Projects</a>
+              <a href="./index.html" aria-current="page">MPAS-LARC</a>
+              <a href="../fast-ode/index.html">Fast ODE Solver</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
+              <a href="#index">Index</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-width" id="main" tabindex="-1">
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">MPAS-LARC</span>
+        </nav>
+
+        <div class="article-hero">
+          <div>
+            <div class="article-meta-bar">
+              <p class="eyebrow">Atmospheric Modeling · Project</p>
+              <span>Active · December 2026</span>
+            </div>
+
+            <h1>MPAS-LARC</h1>
+            <p class="article-expansion">
+              Model for Prediction Across Scales — Langley Aerosol, Radiation, and Clouds
+            </p>
+            <p class="article-lead">
+              MPAS-LARC pairs satellite-constrained tropospheric aerosol modeling on an unstructured
+              global Voronoi mesh with conservative post-processing, reproducible verification, and
+              publication-grade diagnostics. Built around Broomfield Digital's public
+              <a
+                href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+                rel="noopener noreferrer"
+              >MPAS-GOCART2G</a>
+              fork, the project explores a modern, open-source candidate aerosol system for the
+              National Aeronautics and Space Administration (NASA)
+              <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer"
+                >Clouds and the Earth's Radiant Energy System (CERES)</a
+              >
+              Surface and Atmosphere Radiation Budget (SARB).
+            </p>
+          </div>
+
+          <figure class="article-hero-visual">
+            <img
+              src="../../assets/mpas-larc-mesh.svg"
+              width="600"
+              height="600"
+              alt="Illustrative variable-resolution global spherical Voronoi mesh over North America and the western Atlantic refined around Hampton, Virginia"
+            >
+            <figcaption>
+              Illustrative 1,380-cell spherical Voronoi mesh over North America, transitioning from
+              coarse global cells to refined spacing around Hampton, Virginia.
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <section class="spec-strip" aria-label="Project details">
+        <div class="spec-cell">
+          <span class="spec-label">Project name</span>
+          <span class="spec-value">
+            <strong>MPAS-LARC</strong> (companion observation pre-processing, conservative
+            regridding, and verification suite; currently private under
+            <a href="https://github.com/broomfield-digital" rel="noopener noreferrer"
+              >broomfield-digital</a
+            >)
+          </span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Public model fork</span>
+          <span class="spec-value">
+            <a
+              href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+              rel="noopener noreferrer"
+            >broomfield-digital/MPAS-GOCART2G</a>, forked from
+            <a href="https://github.com/NCAR/MPAS-GOCART2G" rel="noopener noreferrer">NCAR/MPAS-GOCART2G</a>
+          </span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Active fork branches</span>
+          <span class="spec-value">
+            <a
+              href="https://github.com/broomfield-digital/MPAS-GOCART2G/tree/mpas-larc"
+              rel="noopener noreferrer"
+            ><code>mpas-larc</code></a>
+            (workstation build &amp; cases) ·
+            <a
+              href="https://github.com/broomfield-digital/MPAS-GOCART2G/tree/modis-viirs-aod"
+              rel="noopener noreferrer"
+            ><code>modis-viirs-aod</code></a>
+            (tropospheric AOD constraint)
+          </span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-label">Potential application</span>
+          <span class="spec-value">
+            <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer">NASA CERES</a>
+            Surface and Atmosphere Radiation Budget (SARB)
+          </span>
+        </div>
+      </section>
+
+      <div class="article-layout">
+        <aside class="article-toc" aria-label="On this page">
+          <p class="toc-heading">Contents</p>
+          <ol class="toc-list">
+            <li><a href="#overview">Overview &amp; naming</a></li>
+            <li><a href="#ceres-sarb">NASA CERES SARB application</a></li>
+            <li><a href="#architecture">System architecture</a></li>
+            <li><a href="#results">Early results &amp; lessons</a></li>
+            <li><a href="#limitations">Limitations &amp; next steps</a></li>
+            <li><a href="#references">Repositories &amp; links</a></li>
+            <li><a href="#acronyms">Acronyms &amp; definitions</a></li>
+          </ol>
+        </aside>
+
+        <article class="article-body">
+          <section class="article-section" id="overview">
+            <h2>Overview &amp; naming</h2>
+            <p>
+              Measuring Earth's energy balance from space leaves a persistent gap between the edge
+              of the atmosphere and the surface below. Broadband satellite radiometers directly
+              observe reflected solar and emitted thermal radiation at the Top of the Atmosphere
+              (TOA), while passive imaging sensors retrieve column Aerosol Optical Depth (AOD) only
+              during daytime, under cloud-free skies, and over sufficiently dark or well-modeled
+              surfaces. Computing radiative fluxes through every atmospheric layer and down to the
+              surface therefore requires a global aerosol transport model that remains physically
+              consistent everywhere while staying anchored to satellite observations wherever
+              retrievals exist.
+            </p>
+            <p>
+              <strong>MPAS-LARC</strong> (Model for Prediction Across Scales — Langley Aerosol,
+              Radiation, and Clouds) investigates how to meet that requirement using an unstructured
+              global atmospheric mesh. Its modeling foundation couples the
+              <a href="https://mpas-dev.github.io/" rel="noopener noreferrer">Model for Prediction Across Scales–Atmosphere (MPAS-A)</a>
+              dynamical core—developed by the U.S. National Science Foundation National Center for
+              Atmospheric Research (NSF NCAR) and Los Alamos National Laboratory (LANL)—with the
+              second-generation
+              <a href="https://github.com/GEOS-ESM/GOCART" rel="noopener noreferrer">Goddard Chemistry Aerosol Radiation and Transport (GOCART-2G)</a>
+              bulk aerosol module originating in NASA's Goddard Earth Observing System – Earth
+              System Modeling (GEOS-ESM) framework.
+            </p>
+
+            <div class="callout">
+              <p class="callout-title">Project name vs. GitHub fork</p>
+              <p>
+                <strong>MPAS-LARC</strong> is the Broomfield Digital project name spanning the
+                complete scientific workflow: satellite observation pre-processing onto Voronoi
+                meshes, conservative regridding, automated figure verification, provenance
+                manifests, and independent ground-network evaluation (maintained in a private
+                companion repository under
+                <a href="https://github.com/broomfield-digital" rel="noopener noreferrer"
+                  >broomfield-digital</a
+                >).
+                <strong
+                  ><a
+                    href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+                    rel="noopener noreferrer"
+                  >MPAS-GOCART2G</a></strong
+                >
+                is Broomfield Digital's public GitHub fork of
+                <a href="https://github.com/NCAR/MPAS-GOCART2G" rel="noopener noreferrer"
+                  >NCAR/MPAS-GOCART2G</a
+                >, holding the coupled model source code, Linux workstation build and test-case
+                tooling, and the inline Fortran tropospheric AOD constraint. The two repositories
+                meet at one fixed daily observation file contract so model physics and offline
+                analysis stay cleanly decoupled.
+              </p>
+            </div>
+          </section>
+
+          <section class="article-section" id="ceres-sarb">
+            <h2>Potential application to NASA CERES SARB</h2>
+            <div class="partner-card">
+              <div class="partner-logo">
+                <img
+                  src="../../assets/nasa-logo.svg"
+                  width="110"
+                  height="92"
+                  alt="NASA insignia"
+                >
+              </div>
+              <div class="partner-body">
+                <p class="partner-kicker">Potential application context</p>
+                <p class="partner-title">NASA CERES — Surface and Atmosphere Radiation Budget (SARB)</p>
+                <p class="partner-desc">
+                  Extending satellite top-of-atmosphere radiation measurements to surface and
+                  in-atmosphere radiative flux profiles across Earth's climate system.
+                </p>
+                <div class="partner-links">
+                  <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer">CERES portal</a>
+                  <a href="https://ceres.larc.nasa.gov/data/" rel="noopener noreferrer">Data products</a>
+                  <a href="https://ceres.larc.nasa.gov/people/" rel="noopener noreferrer">SARB working group</a>
+                  <a href="https://www.nasa.gov/langley/" rel="noopener noreferrer">NASA Langley</a>
+                </div>
+              </div>
+            </div>
+            <p>
+              Managed at
+              <a href="https://www.nasa.gov/langley/" rel="noopener noreferrer">NASA Langley Research Center (LaRC)</a>
+              in Hampton, Virginia,
+              <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer">Clouds and the Earth's Radiant Energy System (CERES)</a>
+              is NASA's long-running Earth radiation budget mission
+              (<a href="https://ceres.larc.nasa.gov/science/" rel="noopener noreferrer">CERES science overview</a>). Within CERES, the
+              <a href="https://ceres.larc.nasa.gov/people/" rel="noopener noreferrer">Surface and Atmosphere Radiation Budget (SARB)</a>
+              working group extends direct TOA satellite flux measurements downward through the
+              atmosphere to Earth's surface. Because orbiting radiometers cannot directly measure
+              flux divergence inside atmospheric layers or downward irradiance at the ground, SARB
+              runs radiative transfer calculations—centered on the Langley-modified Fu-Liou
+              Radiative Transfer Model (RTM)—constrained by CERES TOA fluxes, satellite cloud and
+              aerosol retrievals, and meteorological reanalyses.
+            </p>
+            <p>
+              Those SARB calculations underpin flagship
+              <a href="https://ceres.larc.nasa.gov/data/" rel="noopener noreferrer">CERES data products</a>
+              (<a
+                href="https://ceres.larc.nasa.gov/data/general-product-info/"
+                rel="noopener noreferrer"
+              >general product information</a>), including Level-2 footprint-scale
+              <strong>Clouds and Radiative Swath (CRS)</strong> vertical flux profiles and Level-3
+              hourly, globally gridded <strong>Synoptic 1-Degree (SYN1deg)</strong> fluxes—and feed
+              downstream <strong>Energy Balanced and Filled (EBAF)</strong> surface radiation
+              records. To supply aerosol optical depth, single-scattering albedo, asymmetry
+              parameter, and vertical speciation across both clear and cloudy columns, CERES SARB
+              has long depended on an aerosol assimilation built around the
+              <strong>Model of Atmospheric Transport and Chemistry (MATCH)</strong>, and recent
+              modernization efforts have also evaluated the
+              <strong>Community Earth System Model, Version 3 (CESM3)</strong> with the
+              <strong>Community Atmosphere Model, Version 7 (CAM7)</strong> as a next-generation
+              aerosol host.
+            </p>
+            <p>
+              MPAS-LARC explores whether MPAS-A coupled with GOCART-2G can serve as a complementary
+              or candidate aerosol engine for future CERES SARB processing. Five structural
+              properties make the architecture attractive for that role:
+            </p>
+            <ul>
+              <li>
+                <strong>Satellite-constrained tropospheric aerosols with stratospheric protection.</strong>
+                MPAS-LARC adapts the tropospheric AOD scaling strategy developed for CERES SARB
+                CAM7 experiments directly onto an MPAS mesh. At hourly intervals, tropospheric
+                aerosol mass is rescaled toward merged Moderate Resolution Imaging
+                Spectroradiometer (MODIS) and Visible Infrared Imaging Radiometer Suite (VIIRS)
+                550-nanometer (nm) Level-2 retrievals, while layers at and above the tropopause are
+                held strictly unchanged so tropospheric adjustments cannot perturb stratospheric
+                aerosols.
+              </li>
+              <li>
+                <strong>Linear bulk optics and direct radiative coupling.</strong>
+                GOCART-2G tracks seven bulk aerosol families—dust, sea salt, sulfate, nitrate,
+                black carbon, organic carbon, and brown carbon—mapped through species-specific
+                optical lookup tables to the Rapid Radiative Transfer Model for General Circulation
+                Models (RRTMG) shortwave and longwave radiation schemes. Unlike modal aerosol
+                schemes (where mass, particle number, and cached aerosol water must be rescaled
+                together and optics re-evaluated), bulk extinction at fixed ambient humidity is
+                linear in mass, making tropospheric AOD scaling algebraically exact and lightweight.
+              </li>
+              <li>
+                <strong>Unstructured global meshes with a path to regional refinement.</strong>
+                MPAS-A solves non-hydrostatic atmospheric dynamics on quasi-uniform spherical
+                Voronoi meshes without polar grid singularities or nested-domain boundary seams. The
+                same framework can run globally at coarse resolution (such as 120 kilometers [km] or
+                60 km) for multi-year radiation-budget records or smoothly refine resolution over
+                regions with strong aerosol gradients, coastal transitions, or ground-validation
+                sites.
+              </li>
+              <li>
+                <strong>Workstation-to-supercomputer reproducibility.</strong>
+                Upstream
+                <a href="https://github.com/NCAR/MPAS-GOCART2G" rel="noopener noreferrer">NCAR/MPAS-GOCART2G</a>
+                documentation targets NSF NCAR's <em>Derecho</em> supercomputer. Broomfield
+                Digital's
+                <a
+                  href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+                  rel="noopener noreferrer"
+                >MPAS-GOCART2G</a>
+                fork adds deterministic Linux workstation build scripts, standalone Fortran unit
+                tests, and compact 120 km test cases so algorithm changes can be developed and
+                verified rapidly before scaling to multi-year Derecho campaigns.
+              </li>
+              <li>
+                <strong>Evaluation parity with CESM3-CAM7 SARB analyses.</strong>
+                Rather than inventing incompatible diagnostics, MPAS-LARC delegates all mapping to
+                <a href="https://github.com/NCAR/DAVINCI" rel="noopener noreferrer">Data Analysis and Visual Intelligence for Climate/Chemistry (DAVINCI)</a>—built on the Model and Observation Evaluation Toolkit (MONET)—using the same color
+                scales, layout geometry, and
+                <a href="https://aeronet.gsfc.nasa.gov/" rel="noopener noreferrer">Aerosol Robotic Network (AERONET)</a>
+                comparison workflow applied to CESM3-CAM7, enabling direct model-to-model comparison
+                under identical standards.
+              </li>
+            </ul>
+          </section>
+
+          <section class="article-section" id="architecture">
+            <h2>System architecture</h2>
+            <p>
+              MPAS-LARC splits responsibility cleanly across an explicit file interface. Satellite
+              staging, screening, mesh assignment, conservative regridding, plotting, and ground
+              validation live in MPAS-LARC; model dynamics, aerosol transport, optics, and inline
+              tropospheric scaling live in the public
+              <a
+                href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+                rel="noopener noreferrer"
+              >MPAS-GOCART2G</a>
+              fork. Each side can be modified and tested independently against synthetic
+              contract-conforming files.
+            </p>
+
+            <figure class="diagram-figure">
+              <svg
+                viewBox="0 0 920 340"
+                role="img"
+                aria-labelledby="arch-diagram-title arch-diagram-desc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="arch-diagram-title">MPAS-LARC and MPAS-GOCART2G system architecture</title>
+                <desc id="arch-diagram-desc">
+                  Data flow diagram showing MODIS and VIIRS Level-2 observations processed by
+                  MPAS-LARC into a daily CDF-5 mesh observation contract, consumed by the
+                  MPAS-GOCART2G fork for hourly tropospheric aerosol optical depth scaling and
+                  RRTMG optics updates, and evaluated back in MPAS-LARC through conservative ESMF
+                  regridding, DAVINCI PDF maps, SHA-256 manifests, and AERONET comparisons.
+                </desc>
+                <defs>
+                  <marker
+                    id="arrow-ink"
+                    viewBox="0 0 10 10"
+                    refX="8.5"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto-start-reverse"
+                  >
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#57554e" />
+                  </marker>
+                  <marker
+                    id="arrow-clay"
+                    viewBox="0 0 10 10"
+                    refX="8.5"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto-start-reverse"
+                  >
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b85d3f" />
+                  </marker>
+                </defs>
+
+                <!-- Top row: Observations -> Pre-processor -> Contract -> Model Fork -->
+                <rect x="12" y="20" width="204" height="110" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <text x="26" y="42" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">SATELLITE INPUTS</text>
+                <text x="26" y="64" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">MODIS &amp; VIIRS L2</text>
+                <text x="26" y="84" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Terra, Aqua, SNPP, NOAA-20</text>
+                <text x="26" y="100" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Dark Target &amp; Deep Blue (550 nm)</text>
+                <text x="26" y="116" fill="#57554e" font-family="Inter, sans-serif" font-size="11">8 streams via NASA Earthdata</text>
+
+                <line x1="216" y1="75" x2="240" y2="75" stroke="#57554e" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+
+                <rect x="244" y="20" width="204" height="110" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <text x="258" y="42" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">MPAS-LARC · PRE-PROCESS</text>
+                <text x="258" y="64" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">Mesh Gridding</text>
+                <text x="258" y="84" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Quality screening &amp; uncertainty</text>
+                <text x="258" y="100" fill="#57554e" font-family="Inter, sans-serif" font-size="11">KD-tree Voronoi assignment</text>
+                <text x="258" y="116" fill="#57554e" font-family="Inter, sans-serif" font-size="11">3-hourly window merge</text>
+
+                <line x1="448" y1="75" x2="472" y2="75" stroke="#b85d3f" stroke-width="1.5" marker-end="url(#arrow-clay)" />
+
+                <rect x="476" y="28" width="160" height="94" rx="8" fill="#e8ddd0" stroke="#c8b8a4" />
+                <text x="490" y="49" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">FILE CONTRACT</text>
+                <text x="490" y="71" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15">Daily CDF-5</text>
+                <text x="490" y="90" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">AOD_mean, uncertainty,</text>
+                <text x="490" y="106" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">count &amp; mesh hash</text>
+
+                <line x1="636" y1="75" x2="660" y2="75" stroke="#b85d3f" stroke-width="1.5" marker-end="url(#arrow-clay)" />
+
+                <rect x="664" y="20" width="244" height="110" rx="8" fill="#faf9f5" stroke="#141413" stroke-width="1.25" />
+                <text x="678" y="42" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">MPAS-GOCART2G FORK</text>
+                <text x="678" y="64" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">Coupled Model Run</text>
+                <text x="678" y="84" fill="#57554e" font-family="Inter, sans-serif" font-size="11">MPAS-A v8.4.1 + GOCART-2G</text>
+                <text x="678" y="100" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Hourly tropospheric scaling (22 tracers)</text>
+                <text x="678" y="116" fill="#57554e" font-family="Inter, sans-serif" font-size="11">RRTMG band optics &amp; diagnostic flags</text>
+
+                <!-- Return arrow down from Model Fork to Post-processing -->
+                <line x1="786" y1="130" x2="786" y2="196" stroke="#57554e" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+                <text x="774" y="168" text-anchor="end" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Model output (Voronoi mesh)</text>
+
+                <!-- Bottom row: Post-processing, DAVINCI, Verification -->
+                <rect x="626" y="200" width="282" height="116" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <text x="640" y="222" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">MPAS-LARC · POST-PROCESS</text>
+                <text x="640" y="244" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">Conservative Regridding</text>
+                <text x="640" y="264" fill="#57554e" font-family="Inter, sans-serif" font-size="11">SCRIP descriptors &amp; cached ESMF weights</text>
+                <text x="640" y="280" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Global-mean conservation check (&lt; 10⁻⁶)</text>
+                <text x="640" y="296" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Reader-facing NetCDF product files</text>
+
+                <line x1="626" y1="258" x2="598" y2="258" stroke="#57554e" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+
+                <rect x="316" y="200" width="278" height="116" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <text x="330" y="222" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">VISUALIZATION &amp; PROVENANCE</text>
+                <text x="330" y="244" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">DAVINCI Maps &amp; Manifests</text>
+                <text x="330" y="264" fill="#57554e" font-family="Inter, sans-serif" font-size="11">DAVINCI global PDF panels (≥ 300 PPI)</text>
+                <text x="330" y="280" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Embedded vector text &amp; composed pages</text>
+                <text x="330" y="296" fill="#57554e" font-family="Inter, sans-serif" font-size="11">SHA-256 hashes of inputs, code &amp; outputs</text>
+
+                <line x1="316" y1="258" x2="288" y2="258" stroke="#57554e" stroke-width="1.5" marker-end="url(#arrow-ink)" />
+
+                <rect x="12" y="200" width="272" height="116" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <text x="26" y="222" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">INDEPENDENT VERIFICATION</text>
+                <text x="26" y="244" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">Twin &amp; AERONET Audit</text>
+                <text x="26" y="264" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Constrained vs. free-running twin</text>
+                <text x="26" y="280" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Direct Voronoi cell pairing at ground sites</text>
+                <text x="26" y="296" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Bias, RMSE &amp; correlation tracking</text>
+              </svg>
+              <figcaption>
+                <strong>Figure 1.</strong> End-to-end architecture connecting MPAS-LARC's offline
+                satellite observation pipeline and verification suite with Broomfield Digital's
+                public <code>MPAS-GOCART2G</code> fork across a versioned daily 64-bit Data Format
+                (CDF-5) observation file contract.
+              </figcaption>
+            </figure>
+
+            <h3>1. Satellite observation pre-processing on the Voronoi mesh</h3>
+            <p>
+              The observation pipeline stages Level-2 (L2) aerosol retrievals from
+              <a href="https://www.earthdata.nasa.gov/" rel="noopener noreferrer">NASA Earthdata</a>
+              across eight streams:
+              <a href="https://www.earthdata.nasa.gov/data/instruments/modis" rel="noopener noreferrer">MODIS</a>
+              on NASA's Terra and Aqua satellites (Collection 6.1) and
+              <a href="https://www.earthdata.nasa.gov/data/instruments/viirs" rel="noopener noreferrer">VIIRS</a>
+              on the Suomi National
+              Polar-orbiting Partnership (SNPP) and National Oceanic and Atmospheric
+              Administration–20 (NOAA-20) spacecraft, using both Dark Target and Deep Blue
+              retrievals from each sensor. After quality screening and per-pixel uncertainty
+              estimation, MPAS-LARC assigns pixels directly to MPAS cells using a
+              <em>k</em>-dimensional tree (KD-tree) nearest-center lookup—which is geometrically
+              exact on a spherical Voronoi mesh and verified against cell polygons on 20,000 random
+              test points. Pixels are merged into 3-hourly windows stamped at their window centers
+              and written to daily Network Common Data Form (NetCDF) 64-bit Data Format (CDF-5)
+              files compatible with MPAS's Simple MPAS Input/Output Layer (SMIOL), carrying
+              <code>AOD_mean</code>, <code>AOD_uncertainty</code>, <code>AOD_count</code>, cell
+              coordinates, and a cryptographic mesh fingerprint checked prior to every model run.
+            </p>
+
+            <h3>2. Inline tropospheric AOD constraint in the MPAS-GOCART2G fork</h3>
+            <p>
+              Inside the
+              <a
+                href="https://github.com/broomfield-digital/MPAS-GOCART2G/tree/modis-viirs-aod"
+                rel="noopener noreferrer"
+              ><code>modis-viirs-aod</code> branch</a>
+              of Broomfield Digital's <code>MPAS-GOCART2G</code> fork, the constraint attaches at
+              the end of the chemistry driver without modifying upstream GOCART-2G process routines.
+              Pure arithmetic—ratio computation, clamping, guards, tropopause layer indexing, and
+              time-interpolation weights—lives in a dependency-free Fortran kernel
+              (<code>mpas_chemistry_gocart2G_aod_kernel.F90</code>, with lineage from NSF NCAR's
+              CERES-SARB CAM7 kernel) covered by 41 standalone unit tests in both single and double
+              precision.
+            </p>
+            <p>
+              At each hourly update on the model's Coordinated Universal Time (UTC) clock, the
+              stream manager reads the two 3-hourly observation windows bracketing the current time
+              and linearly interpolates a target column optical depth. For each column with a valid
+              observation, the model partitions its 550 nm layer optical depth at the layer
+              containing GOCART-2G's monthly tropopause pressure climatology
+              (<code>background_ptrop</code>): the tropopause layer and every layer above it remain
+              fixed, while the layers strictly below form the eligible tropospheric optical depth.
+              Wherever eligible optical depth exceeds <code>0.01</code>, the required scale ratio
+              <code>max(target − fixed, 0) / eligible</code> is bounded to
+              <code>[0.1, 10.0]</code> and applied uniformly across all 22 tropospheric particulate
+              tracers (dust, sea salt, sulfate, nitrate, black carbon, organic carbon, brown carbon,
+              particulate ammonium, and methanesulfonic acid [MSA]). The model then refreshes its
+              RRTMG band optical properties so the next radiation step sees the constrained aerosol
+              state, while unobserved columns and unscaled precursor gases remain bit-identical to
+              an unconstrained run.
+            </p>
+
+            <h3>3. Conservative regridding, DAVINCI figures, and hashed provenance</h3>
+            <p>
+              Post-processing in MPAS-LARC converts native Voronoi-cell model output onto a regular
+              latitude–longitude grid using first-order conservative remapping weights generated
+              once per mesh-and-grid pair by the Earth System Modeling Framework (ESMF)
+              <code>ESMF_RegridWeightGen</code> tool from Spherical Coordinate Remapping and
+              Interpolation Package (SCRIP) mesh descriptors adapted from MPAS-Tools. Cached weights
+              are applied as sparse matrices, and the pipeline halts automatically if any field's
+              area-weighted global mean shifts by more than one part in a million
+              (<code>10⁻⁶</code>) across regridding.
+            </p>
+            <p>
+              Rather than maintaining separate plotting code, MPAS-LARC generates configuration
+              files for an external checkout of
+              <a href="https://github.com/NCAR/DAVINCI" rel="noopener noreferrer">DAVINCI</a>,
+              renders global Portable Document Format (PDF) figures on the shared absolute-AOD and
+              diverging-difference scales, composes multi-panel pages directly from panel PDFs
+              without redrawing, and enforces an automated plotting-protocol gate requiring
+              rasterized data layers at 300 pixels per inch (PPI) or higher beneath real, embedded
+              vector text. Every analysis writes a Secure Hash Algorithm 256-bit (SHA-256)
+              provenance manifest recording the checksums of all configurations, inputs, cached
+              weights, products, figures, and repository commits.
+            </p>
+          </section>
+
+          <section class="article-section" id="results">
+            <h2>Early results &amp; engineering lessons</h2>
+            <p>
+              The first end-to-end test pairs a 24-hour constrained simulation
+              (<code>constrained_120km</code>) with an identical free-running twin
+              (<code>constrained_120km_free</code>) on the global 120 km Voronoi mesh
+              (<code>x1.40962</code>, 55 vertical levels), starting 15 October 2024 at 00:00 UTC on
+              8 Message Passing Interface (MPI) ranks. Both runs initialize aerosols from NASA's
+              <a href="https://gmao.gsfc.nasa.gov/reanalysis/merra-2/" rel="noopener noreferrer"
+                >Modern-Era Retrospective analysis for Research and Applications, Version 2
+                (MERRA-2)</a
+              >, meteorology from the Global Forecast System (GFS), anthropogenic and biogenic
+              emissions from the Copernicus Atmosphere Monitoring Service (CAMS), and
+              biomass-burning emissions from the Fire INventory from NCAR (FINN). The constrained
+              run assimilates eight merged MODIS and VIIRS streams (~11.4 million accepted Level-2
+              pixels per day across ~876 granules, covering ~18% of cell-windows).
+            </p>
+
+            <div class="stat-grid" aria-label="First 24-hour experiment summary metrics">
+              <div class="stat-card">
+                <div class="stat-value">0.148 → 0.112</div>
+                <div class="stat-label">AERONET Level 1.5 RMSE across 1,790 hourly site pairs</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">0.68 → 0.83</div>
+                <div class="stat-label">Pearson correlation against AERONET (0.85 in updated cells)</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">25.9–29.3%</div>
+                <div class="stat-label">Global cells updated per hourly constraint step</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">≤ 0.42%</div>
+                <div class="stat-label">Active cells at lower clamp (≤ 0.03% at upper clamp)</div>
+              </div>
+            </div>
+
+            <h3>Independent comparison against AERONET</h3>
+            <p>
+              Evaluating both simulations against ground-based sun-photometer retrievals from 275
+              <a href="https://aeronet.gsfc.nasa.gov/" rel="noopener noreferrer">AERONET</a>
+              stations (Level 1.5, 1,790 hourly site means paired directly with the containing MPAS
+              Voronoi cell) provides an independent check of whether the satellite constraint moves
+              the model toward the real atmosphere rather than merely overfitting satellite
+              retrievals. Root-Mean-Square Error (RMSE) dropped by 24% overall and by 29% in cells
+              updated earlier in the run, while mean bias stayed near zero.
+            </p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Evaluation subset</th>
+                    <th scope="col">Simulation</th>
+                    <th scope="col" class="num">Mean bias</th>
+                    <th scope="col" class="num">RMSE</th>
+                    <th scope="col" class="num">Correlation (r)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>All AERONET pairs (1,790)</td>
+                    <td>Free twin</td>
+                    <td class="num">−0.003</td>
+                    <td class="num">0.148</td>
+                    <td class="num">0.68</td>
+                  </tr>
+                  <tr>
+                    <td>All AERONET pairs (1,790)</td>
+                    <td><strong>Constrained</strong></td>
+                    <td class="num">−0.004</td>
+                    <td class="num"><strong>0.112</strong></td>
+                    <td class="num"><strong>0.83</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Cells updated earlier in run (1,570)</td>
+                    <td>Free twin</td>
+                    <td class="num">−0.006</td>
+                    <td class="num">0.146</td>
+                    <td class="num">0.66</td>
+                  </tr>
+                  <tr>
+                    <td>Cells updated earlier in run (1,570)</td>
+                    <td><strong>Constrained</strong></td>
+                    <td class="num">−0.007</td>
+                    <td class="num"><strong>0.103</strong></td>
+                    <td class="num"><strong>0.85</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Global 24-hour diagnostics and species burdens</h3>
+            <p>
+              Across all 24 hourly updates, automated diagnostic checks confirmed that analyzed
+              optical depth matched interpolated observations in every unclamped updated cell, with
+              an overall wall-time overhead of roughly 8% (2,638 seconds constrained versus 2,447
+              seconds free on 8 MPI ranks). After 24 simulated hours, global mean 550 nm AOD rose
+              from 0.1390 in the free twin to 0.1697 in the constrained run, accompanied by modest,
+              species-dependent shifts in global aerosol burdens measured in teragrams (Tg).
+            </p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">24-hour global quantity</th>
+                    <th scope="col" class="num">Free twin</th>
+                    <th scope="col" class="num">Constrained</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Wall-clock runtime (8 MPI ranks)</td>
+                    <td class="num">2,447 s</td>
+                    <td class="num">2,638 s</td>
+                  </tr>
+                  <tr>
+                    <td>Global mean 550 nm AOD</td>
+                    <td class="num">0.1390</td>
+                    <td class="num">0.1697</td>
+                  </tr>
+                  <tr>
+                    <td>Maximum 550 nm AOD</td>
+                    <td class="num">2.31</td>
+                    <td class="num">4.13</td>
+                  </tr>
+                  <tr>
+                    <td>Dust burden (Tg)</td>
+                    <td class="num">11.11</td>
+                    <td class="num">11.53</td>
+                  </tr>
+                  <tr>
+                    <td>Sea salt burden (Tg)</td>
+                    <td class="num">6.97</td>
+                    <td class="num">9.52</td>
+                  </tr>
+                  <tr>
+                    <td>Sulfate burden (Tg)</td>
+                    <td class="num">1.55</td>
+                    <td class="num">1.93</td>
+                  </tr>
+                  <tr>
+                    <td>Nitrate burden (Tg)</td>
+                    <td class="num">1.15</td>
+                    <td class="num">1.20</td>
+                  </tr>
+                  <tr>
+                    <td>Black carbon burden (Tg)</td>
+                    <td class="num">0.409</td>
+                    <td class="num">0.514</td>
+                  </tr>
+                  <tr>
+                    <td>Organic carbon burden (Tg)</td>
+                    <td class="num">2.98</td>
+                    <td class="num">3.67</td>
+                  </tr>
+                  <tr>
+                    <td>Brown carbon burden (Tg)</td>
+                    <td class="num">0.655</td>
+                    <td class="num">0.793</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout">
+              <p class="callout-title">Engineering lesson: scaling species in chemical equilibrium</p>
+              <p>
+                An early synthetic-observation test revealed a subtle physical bug. The initial
+                design scaled only the 20 particulate tracers that contribute directly to 550 nm
+                extinction, omitting particulate ammonium. Re-applying the constraint on consecutive
+                steps immediately showed fine-mode nitrate evaporating within a single time step in
+                strongly scaled columns, pushing re-application scale factors as wide as 0.90 to
+                1.49. Because nitrate gas–particle thermodynamics depends on the molar ratio of
+                ammonium to sulfate, scaling sulfate without ammonium upset chemical equilibrium.
+                Expanding the scaled set to 22 tracers—adding particulate ammonium and MSA—restored
+                equilibrium and brought re-application factors tightly back to 1.000 (1st–99th
+                percentile: 0.98–1.03).
+              </p>
+            </div>
+
+            <p>
+              A second implementation detail proved equally important for numerical fidelity:
+              recovering per-layer 550 nm optical depth from layer extinction using pressure
+              thickness, gravity, and air density matched GOCART-2G's column optical depth exactly,
+              whereas multiplying extinction by geometric layer depth introduced a 0.16%
+              root-mean-square (and up to 4% local) discrepancy. In addition, native GOCART-2G
+              diagnostics are preserved strictly as first-guess values, constrained output carries
+              explicit update masks so fill values (<code>−999</code>) never contaminate spatial
+              means, and every constrained run is judged against a dedicated free twin rather than
+              against its own cycling first guess.
+            </p>
+          </section>
+
+          <section class="article-section" id="limitations">
+            <h2>Limitations &amp; next steps</h2>
+            <p>
+              The 24-hour experiment establishes that the observation contract, inline Fortran
+              constraint, conservative regridding, and verification pipeline work end to end, but
+              several important scientific and operational questions remain open before MPAS-LARC
+              could be evaluated for production CERES SARB applications:
+            </p>
+            <ul>
+              <li>
+                <strong>One-day, Level 1.5 scope.</strong>
+                A single 24-hour window compared against AERONET Level 1.5 is a first check rather
+                than a climate-grade validation, and both ground sun photometers and passive
+                satellite imagers report under clear skies. Multi-day experiments evaluated against
+                quality-assured AERONET Level 2.0 observations—followed by a full-year 2008
+                benchmark on NSF NCAR's <em>Derecho</em> supercomputer aligned with existing
+                CESM3-CAM7 SARB runs—are the next validation milestones.
+              </li>
+              <li>
+                <strong>Unnudged online meteorology.</strong>
+                In the initial 24-hour test, the atmosphere evolves as a free forecast and aerosols
+                feed back onto radiation, boundary-layer mixing, and aerosol-aware Thompson cloud
+                microphysics, so constrained and free runs gradually diverge in weather as well as
+                aerosol. Multi-month or multi-year SARB runs will require meteorological analysis
+                nudging—such as Four-Dimensional Data Assimilation (FDDA) toward the
+                Fifth-Generation European Centre for Medium-Range Weather Forecasts (ECMWF)
+                Reanalysis (ERA5)—or periodic re-initialization.
+              </li>
+              <li>
+                <strong>Column-uniform scaling assumptions.</strong>
+                Applying one tropospheric scale factor per column aligns total 550 nm optical depth
+                while preserving GOCART-2G's simulated vertical distribution and relative speciation;
+                it does not independently verify or correct vertical aerosol placement or chemical
+                composition.
+              </li>
+              <li>
+                <strong>Climatological tropopause and fine-mesh gridding.</strong>
+                The present constraint partitions columns using GOCART-2G's monthly tropopause
+                pressure climatology rather than an online thermal tropopause diagnosis that tracks
+                synoptic tropopause folds. Similarly, extending MPAS-LARC to variable-resolution
+                meshes whose cells approach the 6–10 km footprint of satellite Level-2 pixels will
+                require area-aware pixel mapping rather than cell-center nearest-neighbor assignment.
+              </li>
+              <li>
+                <strong>Untested operational modes.</strong>
+                Mid-run restarts of a constrained simulation, in-model whole-column scaling mode,
+                and runs without a tropopause climatology remain to be verified end to end, and
+                using the retrieval uncertainty (<code>AOD_uncertainty</code>) and pixel counts
+                (<code>AOD_count</code>) already carried in the observation contract remains future
+                work.
+              </li>
+            </ul>
+          </section>
+
+          <section class="article-section" id="references">
+            <h2>Repositories &amp; links</h2>
+            <p>
+              Source code, upstream model lineage, and official NASA CERES SARB and observational
+              documentation referenced by MPAS-LARC:
+            </p>
+            <div class="resource-columns">
+              <div class="resource-group">
+                <h3>GitHub repositories</h3>
+                <ul class="resource-list">
+                  <li>
+                    <a
+                      href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+                      rel="noopener noreferrer"
+                    >broomfield-digital/MPAS-GOCART2G</a>
+                    <span class="resource-note">
+                      Public Broomfield Digital fork of <code>NCAR/MPAS-GOCART2G</code> carrying
+                      the workstation build, reference cases
+                      (<a
+                        href="https://github.com/broomfield-digital/MPAS-GOCART2G/tree/mpas-larc"
+                        rel="noopener noreferrer"
+                      ><code>mpas-larc</code></a>), and inline tropospheric AOD constraint
+                      (<a
+                        href="https://github.com/broomfield-digital/MPAS-GOCART2G/tree/modis-viirs-aod"
+                        rel="noopener noreferrer"
+                      ><code>modis-viirs-aod</code></a>).
+                    </span>
+                  </li>
+                  <li>
+                    <strong>broomfield-digital/MPAS-LARC</strong> (private repository)
+                    <span class="resource-note">
+                      Companion project repository for MODIS/VIIRS mesh pre-processing, ESMF
+                      conservative regridding, DAVINCI orchestration, SHA-256 manifests, and AERONET
+                      evaluation.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://github.com/NCAR/MPAS-GOCART2G" rel="noopener noreferrer">NCAR/MPAS-GOCART2G</a>
+                    <span class="resource-note">
+                      Upstream NSF NCAR repository coupling MPAS-A with GOCART-2G.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://github.com/MPAS-Dev/MPAS-Model" rel="noopener noreferrer">MPAS-Dev/MPAS-Model</a>
+                    &amp;
+                    <a href="https://mpas-dev.github.io/" rel="noopener noreferrer">MPAS portal</a>
+                    <span class="resource-note">
+                      Model for Prediction Across Scales dynamical core (NSF NCAR &amp; LANL).
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://github.com/GEOS-ESM/GOCART" rel="noopener noreferrer">GEOS-ESM/GOCART</a>
+                    <span class="resource-note">
+                      NASA Goddard Chemistry Aerosol Radiation and Transport aerosol process library.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://github.com/NCAR/DAVINCI" rel="noopener noreferrer">NCAR/DAVINCI</a>
+                    <span class="resource-note">
+                      Data Analysis and Visual Intelligence for Climate/Chemistry mapping and
+                      evaluation toolkit.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="resource-group">
+                <h3>NASA CERES SARB &amp; Earth observations</h3>
+                <ul class="resource-list">
+                  <li>
+                    <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer">NASA CERES — Langley Research Center</a>
+                    <span class="resource-note">
+                      Primary portal for Clouds and the Earth's Radiant Energy System science,
+                      products, and documentation.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://ceres.larc.nasa.gov/data/" rel="noopener noreferrer">CERES Data Products (CRS, SYN1deg, EBAF)</a>
+                    <span class="resource-note">
+                      Access to SARB-derived footprint and gridded surface, atmospheric, and TOA
+                      radiative flux products.
+                    </span>
+                  </li>
+                  <li>
+                    <a
+                      href="https://ceres.larc.nasa.gov/data/general-product-info/"
+                      rel="noopener noreferrer"
+                    >CERES General Product Information</a>
+                    <span class="resource-note">
+                      Product specifications, data quality summaries, and SARB input timelines.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://ceres.larc.nasa.gov/people/" rel="noopener noreferrer">CERES Science Team &amp; SARB Working Group</a>
+                    <span class="resource-note">
+                      Working group leadership and Surface and Atmosphere Radiation Budget team
+                      directory.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://ceres.larc.nasa.gov/science/" rel="noopener noreferrer">NASA CERES — Science Overview</a>
+                    &amp;
+                    <a href="https://www.nasa.gov/langley/" rel="noopener noreferrer">NASA Langley Research Center</a>
+                    <span class="resource-note">
+                      Radiation budget science background and host NASA field center.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://www.earthdata.nasa.gov/data/instruments/modis" rel="noopener noreferrer">MODIS</a>,
+                    <a href="https://www.earthdata.nasa.gov/data/instruments/viirs" rel="noopener noreferrer">VIIRS</a>,
+                    <a href="https://www.earthdata.nasa.gov/" rel="noopener noreferrer">NASA Earthdata</a>,
+                    <a href="https://aeronet.gsfc.nasa.gov/" rel="noopener noreferrer">AERONET</a>,
+                    &amp;
+                    <a href="https://gmao.gsfc.nasa.gov/reanalysis/merra-2/" rel="noopener noreferrer">MERRA-2</a>
+                    <span class="resource-note">
+                      Satellite retrieval portals, ground sun-photometer validation network, and
+                      Global Modeling and Assimilation Office (GMAO) reanalysis.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="article-section" id="acronyms">
+            <h2>Acronyms &amp; definitions</h2>
+            <p>
+              Complete reference for every acronym and technical abbreviation used across the
+              MPAS-LARC project description:
+            </p>
+            <dl class="glossary-list">
+              <div class="glossary-entry">
+                <dt>AERONET</dt>
+                <dd>Aerosol Robotic Network — NASA ground-based sun-photometer network measuring column aerosol optical properties.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>AOD</dt>
+                <dd>Aerosol Optical Depth — dimensionless measure of column light extinction by atmospheric aerosols (evaluated here at 550 nanometers).</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>CAM7</dt>
+                <dd>Community Atmosphere Model, Version 7 — atmospheric component of CESM3.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>CAMS</dt>
+                <dd>Copernicus Atmosphere Monitoring Service — global anthropogenic and biogenic emissions inventory used in test runs.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>CDF-5</dt>
+                <dd>NetCDF 64-bit Data Format (Classic Model Version 5) — binary NetCDF format supported by MPAS's SMIOL reader.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>CERES</dt>
+                <dd>Clouds and the Earth's Radiant Energy System — NASA satellite mission measuring Earth's broadband radiation budget.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>CESM3</dt>
+                <dd>Community Earth System Model, Version 3 — coupled climate model coordinated by NSF NCAR.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>CRS</dt>
+                <dd>Clouds and Radiative Swath — CERES Level-2 footprint-scale vertical radiative flux product produced by SARB.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>DAVINCI</dt>
+                <dd>Data Analysis and Visual Intelligence for Climate/Chemistry — NSF NCAR plotting and model-evaluation framework built on MONET.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>EBAF</dt>
+                <dd>Energy Balanced and Filled — CERES Level-3 climate data record of TOA and surface radiative fluxes.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>ECMWF</dt>
+                <dd>European Centre for Medium-Range Weather Forecasts — producer of the ERA5 meteorological reanalysis.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>ERA5</dt>
+                <dd>Fifth-Generation ECMWF Reanalysis — global atmospheric meteorological reanalysis.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>ESMF</dt>
+                <dd>Earth System Modeling Framework — software infrastructure providing conservative regridding weight generation.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>FDDA</dt>
+                <dd>Four-Dimensional Data Assimilation — meteorological analysis nudging capability inside MPAS-A.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>FINN</dt>
+                <dd>Fire INventory from NCAR — global open biomass-burning emissions dataset.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>GEOS-ESM</dt>
+                <dd>Goddard Earth Observing System – Earth System Modeling — NASA framework hosting GOCART-2G.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>GFS</dt>
+                <dd>Global Forecast System — operational global meteorological analysis and forecast model.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>GMAO</dt>
+                <dd>Global Modeling and Assimilation Office — NASA Goddard office producing MERRA-2.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>GOCART-2G</dt>
+                <dd>Goddard Chemistry Aerosol Radiation and Transport, Second Generation — bulk multi-component aerosol module.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>I/O</dt>
+                <dd>Input/Output — reading and writing model data streams and files.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>KD-tree</dt>
+                <dd><em>k</em>-dimensional tree — spatial search structure used to assign satellite pixels to nearest Voronoi cell centers.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>km</dt>
+                <dd>Kilometers — horizontal mesh resolution and pixel-scale unit (1,000 meters).</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>L2</dt>
+                <dd>Level 2 — swath-level geophysical satellite retrieval products prior to global gridding.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>LANL</dt>
+                <dd>Los Alamos National Laboratory — co-developer of the MPAS modeling framework.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>LARC</dt>
+                <dd>Langley Aerosol, Radiation, and Clouds — the project suffix of MPAS-LARC.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>LaRC</dt>
+                <dd>Langley Research Center — NASA field center in Hampton, Virginia hosting CERES and SARB.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MATCH</dt>
+                <dd>Model of Atmospheric Transport and Chemistry — aerosol transport and assimilation model historically used in CERES SARB.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MERRA-2</dt>
+                <dd>Modern-Era Retrospective analysis for Research and Applications, Version 2 — NASA global atmospheric and aerosol reanalysis.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MODIS</dt>
+                <dd>Moderate Resolution Imaging Spectroradiometer — passive Earth-observing imager aboard NASA's Terra and Aqua satellites.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MONET</dt>
+                <dd>Model and Observation Evaluation Toolkit — underlying Python evaluation architecture for DAVINCI.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MPAS / MPAS-A</dt>
+                <dd>Model for Prediction Across Scales / Model for Prediction Across Scales–Atmosphere — unstructured spherical Voronoi-mesh atmospheric model.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MPAS-GOCART2G</dt>
+                <dd>Coupled MPAS-A and GOCART-2G atmospheric aerosol model; Broomfield Digital's public GitHub fork of <code>NCAR/MPAS-GOCART2G</code>.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MPAS-LARC</dt>
+                <dd>Model for Prediction Across Scales — Langley Aerosol, Radiation, and Clouds — Broomfield Digital's project name.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MPI</dt>
+                <dd>Message Passing Interface — distributed-memory parallel computing standard used to run MPAS-GOCART2G.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>MSA</dt>
+                <dd>Methanesulfonic Acid — particulate oxidation product of marine dimethyl sulfide scaled alongside aerosol tracers.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>NASA</dt>
+                <dd>National Aeronautics and Space Administration — U.S. civil space agency operating CERES, MODIS, VIIRS archives, and AERONET.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>NetCDF</dt>
+                <dd>Network Common Data Form — self-describing binary file standard for gridded and unstructured Earth-science datasets.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>nm</dt>
+                <dd>Nanometers — optical wavelength unit (10⁻⁹ meters); aerosol optical depth is referenced at 550 nm.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>NOAA-20</dt>
+                <dd>National Oceanic and Atmospheric Administration–20 — polar-orbiting weather and environmental satellite carrying VIIRS.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>NSF NCAR</dt>
+                <dd>U.S. National Science Foundation National Center for Atmospheric Research — co-developer of MPAS, upstream host of MPAS-GOCART2G and DAVINCI.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>PDF</dt>
+                <dd>Portable Document Format — final publication deliverable format for MPAS-LARC figures.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>PPI</dt>
+                <dd>Pixels Per Inch — minimum raster resolution (300 PPI) enforced for map data layers in delivered PDF figures.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>RMSE</dt>
+                <dd>Root-Mean-Square Error — standard statistical measure of prediction error magnitude against reference observations.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>RRTMG</dt>
+                <dd>Rapid Radiative Transfer Model for General Circulation Models — shortwave and longwave radiation parameterization coupled to GOCART-2G.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>RTM</dt>
+                <dd>Radiative Transfer Model — physical solver computing radiative fluxes through atmospheric layers (such as the Langley Fu-Liou RTM).</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>SARB</dt>
+                <dd>Surface and Atmosphere Radiation Budget — NASA CERES working group computing vertical radiative flux profiles from surface to TOA.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>SCRIP</dt>
+                <dd>Spherical Coordinate Remapping and Interpolation Package — grid-description file convention used by ESMF weight generation.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>SHA-256</dt>
+                <dd>Secure Hash Algorithm 256-bit — cryptographic digest recorded in provenance manifests for inputs, code, and figures.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>SMIOL</dt>
+                <dd>Simple MPAS Input/Output Layer — parallel I/O subsystem used by MPAS to read CDF-5 streams.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>SNPP</dt>
+                <dd>Suomi National Polar-orbiting Partnership — polar-orbiting environmental satellite carrying VIIRS.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>SYN1deg</dt>
+                <dd>Synoptic 1-Degree — CERES Level-3 hourly, 1° × 1° gridded surface, atmospheric, and TOA radiative flux product.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>Tg</dt>
+                <dd>Teragrams — global aerosol mass burden unit (10¹² grams, or one million metric tons).</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>TOA</dt>
+                <dd>Top of the Atmosphere — upper boundary where CERES radiometers directly measure broadband incoming and outgoing fluxes.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>UTC</dt>
+                <dd>Coordinated Universal Time — standard time coordinate for satellite windows and model output.</dd>
+              </div>
+              <div class="glossary-entry">
+                <dt>VIIRS</dt>
+                <dd>Visible Infrared Imaging Radiometer Suite — passive Earth-observing radiometer aboard SNPP and NOAA-20 satellites.</dd>
+              </div>
+            </dl>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="index" tabindex="-1">
+      <div class="footer-layout page-width">
+        <a class="brand" href="../../index.html" aria-label="Broomfield Digital home">
+          <img src="../../assets/wave.svg" width="48" height="48" alt="">
+        </a>
+        <nav class="footer-links" aria-label="Page index">
+          <a href="../../index.html">Home</a>
+          <a href="../index.html">Projects</a>
+          <a href="./index.html" aria-current="page">MPAS-LARC</a>
+          <a href="../fast-ode/index.html">Fast ODE Solver</a>
+          <a href="https://github.com/broomfield-digital/MPAS-GOCART2G" rel="noopener noreferrer">MPAS-GOCART2G Fork on GitHub</a>
+          <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer">NASA CERES Portal</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

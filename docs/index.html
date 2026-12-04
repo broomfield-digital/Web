@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#faf9f5">
     <title>Broomfield Digital</title>
+    <meta
+      name="description"
+      content="Broomfield Digital: atmospheric modeling, scientific computing, and reproducible research software, starting with MPAS-LARC."
+    >
     <link rel="icon" type="image/svg+xml" href="assets/wave.svg">
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site.js" defer></script>
@@ -15,18 +19,21 @@
     <header class="site-header">
       <div class="masthead page-width">
         <nav class="section-links" aria-label="Primary navigation">
-          <a class="pill" href="#updates">Updates</a>
+          <a class="pill" href="projects/index.html">Projects</a>
           <details class="dropdown">
             <summary class="pill">Work</summary>
             <div class="dropdown-panel">
               <a href="#featured">Featured</a>
-              <a href="#explore">Explore</a>
+              <a href="projects/index.html">All projects</a>
+              <a href="projects/mpas-larc/index.html">MPAS-LARC</a>
+              <a href="projects/fast-ode/index.html">Fast ODE Solver</a>
             </div>
           </details>
           <details class="dropdown">
             <summary class="pill">Resources</summary>
             <div class="dropdown-panel">
-              <a href="#updates">Updates</a>
+              <a href="#explore">Explore</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
               <a href="#index">Page index</a>
             </div>
           </details>
@@ -41,6 +48,7 @@
             <summary class="pill">Company</summary>
             <div class="dropdown-panel">
               <a href="#top">Home</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
               <a href="#index">Page index</a>
             </div>
           </details>
@@ -50,8 +58,11 @@
             </summary>
             <nav class="dropdown-panel" aria-label="Page menu">
               <a href="#featured">Featured</a>
-              <a href="#updates">Updates</a>
+              <a href="projects/index.html">Projects</a>
+              <a href="projects/mpas-larc/index.html">MPAS-LARC</a>
+              <a href="projects/fast-ode/index.html">Fast ODE Solver</a>
               <a href="#explore">Explore</a>
+              <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
               <a href="#index">Index</a>
             </nav>
           </details>
@@ -62,38 +73,145 @@
     <main class="page-width" id="main" tabindex="-1">
       <div class="intro">
         <h1><span class="intro-lead">Broomfield</span> Digital</h1>
-        <!-- The introductory statement can follow the site name here. -->
+        <p class="intro-statement">
+          Scientific computing, atmospheric modeling, and research engineering focused on open,
+          reproducible Earth-system tools.
+        </p>
       </div>
 
-      <section class="feature" id="featured" aria-label="Featured" tabindex="-1">
-        <!-- Replace the preview slots with the feature heading and summary. -->
-        <div class="feature-preview" aria-hidden="true">
-          <span class="slot slot-meta"></span>
-          <span class="slot slot-title"></span>
-          <span class="slot slot-copy"></span>
+      <section class="feature" id="featured" aria-label="Featured project" tabindex="-1">
+        <div class="feature-layout">
+          <div class="feature-copy">
+            <p class="eyebrow">Featured Project · Atmospheric Modeling</p>
+            <h2 class="feature-title">MPAS-LARC</h2>
+            <p class="feature-subtitle">
+              Model for Prediction Across Scales — Langley Aerosol, Radiation, and Clouds
+            </p>
+            <p class="feature-summary">
+              MPAS-LARC combines Broomfield Digital's public <code>MPAS-GOCART2G</code> fork—which
+              couples the Model for Prediction Across Scales–Atmosphere (MPAS-A) with the
+              second-generation Goddard Chemistry Aerosol Radiation and Transport (GOCART-2G) bulk
+              aerosol module—with hourly satellite Aerosol Optical Depth (AOD) scaling, conservative
+              regridding, and provenance-tracked verification. The project explores a candidate
+              aerosol system for the National Aeronautics and Space Administration (NASA) Clouds and
+              the Earth's Radiant Energy System (CERES) Surface and Atmosphere Radiation Budget
+              (SARB).
+            </p>
+            <div class="feature-actions">
+              <a class="button" href="projects/mpas-larc/index.html">Read project overview →</a>
+              <a
+                class="button button-secondary"
+                href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+                rel="noopener noreferrer"
+              >MPAS-GOCART2G fork on GitHub</a>
+            </div>
+          </div>
+
+          <figure class="feature-visual">
+            <img
+              src="assets/mpas-larc-mesh.svg"
+              width="600"
+              height="600"
+              alt="Illustrative variable-resolution global spherical Voronoi mesh transitioning to finer cells over eastern North America and Hampton, Virginia"
+            >
+            <figcaption>
+              Illustrative 1,380-cell spherical Voronoi mesh over North America, refining smoothly
+              toward Hampton, Virginia.
+            </figcaption>
+          </figure>
         </div>
+
+        <dl class="feature-strip" aria-label="MPAS-LARC quick facts">
+          <div class="feature-strip-item">
+            <dt>Project name</dt>
+            <dd>MPAS-LARC (Langley Aerosol, Radiation, and Clouds)</dd>
+          </div>
+          <div class="feature-strip-item">
+            <dt>Public model fork</dt>
+            <dd>
+              <a
+                href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+                rel="noopener noreferrer"
+              >broomfield-digital/MPAS-GOCART2G</a>
+              (from U.S. National Science Foundation National Center for Atmospheric Research
+              [NSF NCAR]
+              <a href="https://github.com/NCAR/MPAS-GOCART2G" rel="noopener noreferrer"
+                >NCAR/MPAS-GOCART2G</a
+              >)
+            </dd>
+          </div>
+          <div class="feature-strip-item">
+            <dt>Potential application</dt>
+            <dd>
+              <a href="https://ceres.larc.nasa.gov/" rel="noopener noreferrer">NASA CERES</a>
+              Surface and Atmosphere Radiation Budget (SARB)
+            </dd>
+          </div>
+          <div class="feature-strip-item">
+            <dt>First 24-hour AERONET check</dt>
+            <dd>
+              Aerosol Robotic Network (AERONET) Root-Mean-Square Error (RMSE) 0.148 → 0.112;
+              correlation 0.68 → 0.83
+            </dd>
+          </div>
+        </dl>
       </section>
 
-      <section class="updates" id="updates" aria-label="Updates" tabindex="-1">
-        <!-- Replace each decorative preview with an article when copy is ready. -->
-        <div class="updates-grid" aria-hidden="true">
-          <div class="update-card">
-            <div class="card-preview">
-              <span class="slot slot-meta"></span>
-              <span class="slot slot-title"></span>
-              <span class="slot slot-copy"></span>
+      <section class="updates" id="projects" aria-label="Projects" tabindex="-1">
+        <div class="section-head">
+          <h2 class="section-title">Projects</h2>
+          <a class="section-more" href="projects/index.html">View all projects →</a>
+        </div>
+
+        <div class="updates-grid">
+          <article class="update-card project-card">
+            <div class="card-body">
+              <p class="card-meta">
+                <span class="card-tag">Atmospheric Modeling</span>
+                <span aria-hidden="true">·</span>
+                <span>Active</span>
+              </p>
+              <h3 class="card-title">
+                <a href="projects/mpas-larc/index.html">MPAS-LARC</a>
+              </h3>
+              <p class="card-summary">
+                Tropospheric aerosol scaling toward merged Moderate Resolution Imaging
+                Spectroradiometer (MODIS) and Visible Infrared Imaging Radiometer Suite (VIIRS)
+                retrievals on a global Voronoi mesh, evaluated as a candidate system for NASA CERES
+                SARB.
+              </p>
             </div>
-            <div class="card-details"></div>
-          </div>
-          <div class="update-card">
-            <div class="card-preview">
-              <span class="slot slot-meta"></span>
-              <span class="slot slot-title"></span>
-              <span class="slot slot-copy"></span>
+            <div class="card-footer">
+              <span>Fork: MPAS-GOCART2G</span>
+              <span class="card-footer-strong">Read overview →</span>
             </div>
-            <div class="card-details"></div>
-          </div>
-          <div class="update-card">
+          </article>
+
+          <article class="update-card project-card">
+            <div class="card-body">
+              <p class="card-meta">
+                <span class="card-tag">Numerical Methods</span>
+                <span aria-hidden="true">·</span>
+                <span>ESS Preprint</span>
+              </p>
+              <h3 class="card-title">
+                <a href="projects/fast-ode/index.html">Fast ODE Solver for Atmospheric Chemistry</a>
+              </h3>
+              <p class="card-summary">
+                Three-stage Rosenbrock (ROS3) Ordinary Differential Equation (ODE) integration with
+                Söderlind H211b step control and retained, divisor-quantized steps—cutting
+                arithmetic work by roughly two thirds across eleven Model for Ozone and Related
+                Chemical Tracers, Troposphere–Stratosphere Version 1 (MOZART-TS1) scenarios.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span>ESS Open Archive · GitHub</span>
+              <span class="card-footer-strong">Read overview →</span>
+            </div>
+          </article>
+
+          <!-- Additional projects will replace this reserved preview slot. -->
+          <div class="update-card" aria-hidden="true">
             <div class="card-preview">
               <span class="slot slot-meta"></span>
               <span class="slot slot-title"></span>
@@ -105,24 +223,67 @@
       </section>
 
       <section class="explore" id="explore" aria-label="Explore" tabindex="-1">
-        <!-- Replace these preview cards when the section has content. -->
-        <div class="explore-grid" aria-hidden="true">
-          <div class="explore-card">
-            <div class="explore-preview"></div>
-            <span class="slot slot-title"></span>
-          </div>
-          <div class="explore-card">
-            <div class="explore-preview"></div>
-            <span class="slot slot-title"></span>
-          </div>
-          <div class="explore-card">
-            <div class="explore-preview"></div>
-            <span class="slot slot-title"></span>
-          </div>
-          <div class="explore-card">
-            <div class="explore-preview"></div>
-            <span class="slot slot-title"></span>
-          </div>
+        <div class="section-head">
+          <h2 class="section-title">Explore</h2>
+          <a class="section-more" href="projects/index.html">All projects →</a>
+        </div>
+
+        <div class="explore-grid">
+          <a class="explore-tile" href="projects/mpas-larc/index.html#ceres-sarb">
+            <div>
+              <span class="explore-kicker">MPAS-LARC · Application</span>
+              <h3 class="explore-heading">NASA CERES SARB</h3>
+              <p class="explore-note">
+                How satellite-constrained bulk aerosols on an unstructured mesh can support surface
+                and atmospheric radiation budget calculations.
+              </p>
+            </div>
+            <span class="explore-arrow">Read section →</span>
+          </a>
+
+          <a class="explore-tile" href="projects/fast-ode/index.html#method">
+            <div>
+              <span class="explore-kicker">Fast ODE · Method</span>
+              <h3 class="explore-heading">Retained &amp; Quantized Steps</h3>
+              <p class="explore-note">
+                Eliminating the nine-step Rosenbrock restart floor across operator-split host
+                chemistry intervals with H211b filter memory.
+              </p>
+            </div>
+            <span class="explore-arrow">Read section →</span>
+          </a>
+
+          <a
+            class="explore-tile"
+            href="https://doi.org/10.22541/essoar.15012147/v1"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <span class="explore-kicker">Earth and Space Science (ESS)</span>
+              <h3 class="explore-heading">ESS Open Archive Preprint</h3>
+              <p class="explore-note">
+                Full derivation, MOZART-TS1 benchmarks, and ablation studies for ROS3 with H211b
+                control and retained steps.
+              </p>
+            </div>
+            <span class="explore-arrow">Read preprint →</span>
+          </a>
+
+          <a
+            class="explore-tile"
+            href="https://github.com/broomfield-digital/MPAS-GOCART2G"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <span class="explore-kicker">GitHub Fork</span>
+              <h3 class="explore-heading">MPAS-GOCART2G</h3>
+              <p class="explore-note">
+                Workstation build tooling, reference test cases, and the inline tropospheric AOD
+                constraint on GitHub.
+              </p>
+            </div>
+            <span class="explore-arrow">Open repository →</span>
+          </a>
         </div>
       </section>
     </main>
@@ -133,9 +294,12 @@
           <img src="assets/wave.svg" width="48" height="48" alt="">
         </a>
         <nav class="footer-links" aria-label="Page index">
+          <a href="projects/index.html">Projects</a>
+          <a href="projects/mpas-larc/index.html">MPAS-LARC</a>
+          <a href="projects/fast-ode/index.html">Fast ODE Solver</a>
           <a href="#featured">Featured</a>
-          <a href="#updates">Updates</a>
           <a href="#explore">Explore</a>
+          <a href="https://github.com/broomfield-digital" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
     </footer>
