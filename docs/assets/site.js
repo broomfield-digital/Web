@@ -1,9 +1,19 @@
 const dropdowns = document.querySelectorAll(".dropdown");
 
 document.addEventListener("click", (event) => {
-  const keepOpen = event.target.closest("a") ? null : event.target.closest(".dropdown");
+  const link = event.target.closest("a");
+  const activeDropdown = event.target.closest(".dropdown");
+
+  if (link && activeDropdown) {
+    // Let the browser initiate link navigation before collapsing <details>.
+    window.setTimeout(() => {
+      activeDropdown.open = false;
+    }, 0);
+    return;
+  }
+
   for (const dropdown of dropdowns) {
-    if (dropdown !== keepOpen) dropdown.open = false;
+    if (dropdown !== activeDropdown) dropdown.open = false;
   }
 });
 
