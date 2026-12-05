@@ -315,7 +315,7 @@
                 CAM7 experiments directly onto an MPAS mesh. At hourly intervals, tropospheric
                 aerosol mass is rescaled toward merged Moderate Resolution Imaging
                 Spectroradiometer (MODIS) and Visible Infrared Imaging Radiometer Suite (VIIRS)
-                550-nanometer (nm) Level-2 retrievals, while layers at and above the tropopause are
+                550 nm Level-2 retrievals, while layers at and above the tropopause are
                 held strictly unchanged so tropospheric adjustments cannot perturb stratospheric
                 aerosols.
               </li>
@@ -333,7 +333,7 @@
                 <strong>Unstructured global meshes with a path to regional refinement.</strong>
                 MPAS-A solves non-hydrostatic atmospheric dynamics on quasi-uniform spherical
                 Voronoi meshes without polar grid singularities or nested-domain boundary seams. The
-                same framework can run globally at coarse resolution (such as 120 kilometers [km] or
+                same framework can run globally at coarse resolution (such as 120 km or
                 60 km) for multi-year radiation-budget records or smoothly refine resolution over
                 regions with strong aerosol gradients, coastal transitions, or ground-validation
                 sites.
@@ -536,14 +536,14 @@
               containing GOCART-2G's monthly tropopause pressure climatology
               (<code>background_ptrop</code>): the tropopause layer and every layer above it remain
               fixed, while the layers strictly below form the eligible tropospheric optical depth.
-              Wherever eligible optical depth exceeds <code>0.01</code>, the required scale ratio
-              <code>max(target − fixed, 0) / eligible</code> is bounded to
-              <code>[0.1, 10.0]</code> and applied uniformly across all 22 tropospheric particulate
-              tracers (dust, sea salt, sulfate, nitrate, black carbon, organic carbon, brown carbon,
-              particulate ammonium, and methanesulfonic acid [MSA]). The model then refreshes its
-              RRTMG band optical properties so the next radiation step sees the constrained aerosol
-              state, while unobserved columns and unscaled precursor gases remain bit-identical to
-              an unconstrained run.
+              Wherever eligible optical depth exceeds <span class="math">0.01</span>, the required
+              scale ratio <span class="math">max(target − fixed, 0) / eligible</span> is bounded to
+              <span class="math">[0.1, 10.0]</span> and applied uniformly across all 22 tropospheric
+              particulate tracers (dust, sea salt, sulfate, nitrate, black carbon, organic carbon,
+              brown carbon, particulate ammonium, and methanesulfonic acid [MSA]). The model then
+              refreshes its RRTMG band optical properties so the next radiation step sees the
+              constrained aerosol state, while unobserved columns and unscaled precursor gases remain
+              bit-identical to an unconstrained run.
             </p>
 
             <h3>3. Conservative regridding, DAVINCI figures, and hashed provenance</h3>
@@ -555,7 +555,7 @@
               Interpolation Package (SCRIP) mesh descriptors adapted from MPAS-Tools. Cached weights
               are applied as sparse matrices, and the pipeline halts automatically if any field's
               area-weighted global mean shifts by more than one part in a million
-              (<code>10⁻⁶</code>) across regridding.
+              (<span class="math">10<sup>−6</sup></span>) across regridding.
             </p>
             <p>
               Rather than maintaining separate plotting code, MPAS-LARC generates configuration
@@ -564,7 +564,7 @@
               renders global Portable Document Format (PDF) figures on the shared absolute-AOD and
               diverging-difference scales, composes multi-panel pages directly from panel PDFs
               without redrawing, and enforces an automated plotting-protocol gate requiring
-              rasterized data layers at 300 pixels per inch (PPI) or higher beneath real, embedded
+              rasterized data layers at 300 PPI or higher beneath real, embedded
               vector text. Every analysis writes a Secure Hash Algorithm 256-bit (SHA-256)
               provenance manifest recording the checksums of all configurations, inputs, cached
               weights, products, figures, and repository commits.
@@ -627,7 +627,7 @@
                     <th scope="col">Simulation</th>
                     <th scope="col" class="num">Mean bias</th>
                     <th scope="col" class="num">RMSE</th>
-                    <th scope="col" class="num">Correlation (r)</th>
+                    <th scope="col" class="num">Correlation (<span class="math"><i>r</i></span>)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -670,7 +670,7 @@
               an overall wall-time overhead of roughly 8% (2,638 seconds constrained versus 2,447
               seconds free on 8 MPI ranks). After 24 simulated hours, global mean 550 nm AOD rose
               from 0.1390 in the free twin to 0.1697 in the constrained run, accompanied by modest,
-              species-dependent shifts in global aerosol burdens measured in teragrams (Tg).
+              species-dependent shifts in global aerosol burdens measured in Tg.
             </p>
 
             <div class="table-wrap">
@@ -760,9 +760,9 @@
               whereas multiplying extinction by geometric layer depth introduced a 0.16%
               root-mean-square (and up to 4% local) discrepancy. In addition, native GOCART-2G
               diagnostics are preserved strictly as first-guess values, constrained output carries
-              explicit update masks so fill values (<code>−999</code>) never contaminate spatial
-              means, and every constrained run is judged against a dedicated free twin rather than
-              against its own cycling first guess.
+              explicit update masks so fill values (<span class="math">−999</span>) never contaminate
+              spatial means, and every constrained run is judged against a dedicated free twin rather
+              than against its own cycling first guess.
             </p>
           </section>
 
@@ -947,231 +947,483 @@
           <section class="article-section" id="acronyms">
             <h2>Acronyms &amp; definitions</h2>
             <p>
-              Complete reference for every acronym and technical abbreviation used across the
-              MPAS-LARC project description:
+              Organized hierarchically by modeling architecture, NASA CERES SARB application,
+              observational and boundary inputs, end-to-end computational pipeline, and participating
+              institutions—from umbrella systems down to specific modules, products, and standards:
             </p>
-            <dl class="glossary-list">
-              <div class="glossary-entry">
-                <dt>AERONET</dt>
-                <dd>Aerosol Robotic Network — NASA ground-based sun-photometer network measuring column aerosol optical properties.</dd>
+
+            <div class="glossary-tree">
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Project &amp; modeling architecture</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Project scope &amp; public model fork</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>MPAS-LARC</dt>
+                        <dd>Model for Prediction Across Scales — Langley Aerosol, Radiation, and Clouds — Broomfield Digital's project name.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>LARC</dt>
+                        <dd>Langley Aerosol, Radiation, and Clouds — the project suffix of MPAS-LARC (distinct from NASA LaRC).</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>MPAS-GOCART2G</dt>
+                        <dd>Coupled MPAS-A and GOCART-2G atmospheric aerosol model; Broomfield Digital's public GitHub fork of <code>NCAR/MPAS-GOCART2G</code>.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Coupled atmospheric core &amp; aerosol physics</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Dynamical core &amp; meteorological nudging</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>MPAS / MPAS-A</dt>
+                            <dd>Model for Prediction Across Scales / Model for Prediction Across Scales–Atmosphere — unstructured spherical Voronoi-mesh atmospheric model.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>FDDA</dt>
+                            <dd>Four-Dimensional Data Assimilation — meteorological analysis nudging capability inside MPAS-A.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Bulk aerosol module &amp; scaled chemistry</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>GEOS-ESM</dt>
+                            <dd>Goddard Earth Observing System – Earth System Modeling — NASA framework hosting GOCART-2G.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>GOCART-2G</dt>
+                            <dd>Goddard Chemistry Aerosol Radiation and Transport, Second Generation — bulk multi-component aerosol module.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>MSA</dt>
+                            <dd>Methanesulfonic Acid — particulate oxidation product of marine dimethyl sulfide scaled alongside the primary aerosol tracers.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Radiative coupling &amp; optical property</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>RRTMG</dt>
+                            <dd>Rapid Radiative Transfer Model for General Circulation Models — shortwave and longwave radiation parameterization coupled to GOCART-2G.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>AOD</dt>
+                            <dd>Aerosol Optical Depth — dimensionless measure of column light extinction by atmospheric aerosols (evaluated here at 550 nm).</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Reference &amp; candidate CERES SARB aerosol hosts</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Historical operational assimilation</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>MATCH</dt>
+                            <dd>Model of Atmospheric Transport and Chemistry — aerosol transport and assimilation model historically used in CERES SARB.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Next-generation coupled climate host</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>CESM3</dt>
+                            <dd>Community Earth System Model, Version 3 — coupled climate model coordinated by NSF NCAR.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>CAM7</dt>
+                            <dd>Community Atmosphere Model, Version 7 — atmospheric component of CESM3 evaluated for SARB modernization.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>AOD</dt>
-                <dd>Aerosol Optical Depth — dimensionless measure of column light extinction by atmospheric aerosols (evaluated here at 550 nanometers).</dd>
+
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">NASA CERES SARB application</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Mission, boundary &amp; radiative transfer solver</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>CERES</dt>
+                        <dd>Clouds and the Earth's Radiant Energy System — NASA satellite mission measuring Earth's broadband radiation budget.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>TOA</dt>
+                        <dd>Top of the Atmosphere — upper boundary where CERES radiometers directly measure broadband incoming and outgoing fluxes.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>SARB</dt>
+                        <dd>Surface and Atmosphere Radiation Budget — NASA CERES working group extending TOA observations down to surface and in-atmosphere flux profiles.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>RTM</dt>
+                        <dd>Radiative Transfer Model — physical solver computing vertical radiative fluxes through atmospheric layers (such as the Langley Fu-Liou RTM).</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Data product hierarchy (Level-2 swath through Level-3 climate record)</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>CRS</dt>
+                        <dd>Clouds and Radiative Swath — CERES Level-2 footprint-scale vertical radiative flux product produced by SARB.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>SYN1deg</dt>
+                        <dd>Synoptic 1-Degree — CERES Level-3 hourly, 1° × 1° gridded surface, atmospheric, and TOA radiative flux product.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>EBAF</dt>
+                        <dd>Energy Balanced and Filled — CERES Level-3 climate data record of TOA and surface radiative fluxes.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>CAM7</dt>
-                <dd>Community Atmosphere Model, Version 7 — atmospheric component of CESM3.</dd>
+
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Observations, reanalyses &amp; emissions inputs</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Satellite aerosol retrievals</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Swath processing level</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>L2</dt>
+                            <dd>Level 2 — swath-level geophysical satellite retrieval products prior to global gridding.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Heritage imager (Terra &amp; Aqua)</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>MODIS</dt>
+                            <dd>Moderate Resolution Imaging Spectroradiometer — passive Earth-observing imager aboard NASA's Terra and Aqua satellites.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Successor imager &amp; polar-orbiting platforms (by launch)</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>VIIRS</dt>
+                            <dd>Visible Infrared Imaging Radiometer Suite — passive Earth-observing radiometer aboard SNPP and NOAA-20.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>SNPP</dt>
+                            <dd>Suomi National Polar-orbiting Partnership — polar-orbiting environmental satellite launched in 2011 carrying VIIRS.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>NOAA-20</dt>
+                            <dd>National Oceanic and Atmospheric Administration–20 — successor polar-orbiting satellite launched in 2017 carrying VIIRS.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Ground-based validation network</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>AERONET</dt>
+                        <dd>Aerosol Robotic Network — NASA ground-based sun-photometer network measuring column aerosol optical properties.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Initial conditions &amp; meteorological reanalyses</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Aerosol initialization</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>MERRA-2</dt>
+                            <dd>Modern-Era Retrospective analysis for Research and Applications, Version 2 — NASA global atmospheric and aerosol reanalysis.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Operational meteorological initialization</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>GFS</dt>
+                            <dd>Global Forecast System — operational global meteorological analysis and forecast model.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Planned multi-month nudging reanalysis</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>ERA5</dt>
+                            <dd>Fifth-Generation ECMWF Reanalysis — global atmospheric meteorological reanalysis targeted for future FDDA nudging.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Surface emissions inventories</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Anthropogenic &amp; biogenic sources</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>CAMS</dt>
+                            <dd>Copernicus Atmosphere Monitoring Service — global anthropogenic and biogenic emissions inventory used in test runs.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Open biomass burning</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>FINN</dt>
+                            <dd>Fire INventory from NCAR — global open biomass-burning emissions dataset.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>CAMS</dt>
-                <dd>Copernicus Atmosphere Monitoring Service — global anthropogenic and biogenic emissions inventory used in test runs.</dd>
+
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Computational pipeline, formats &amp; verification</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Observation staging &amp; spatial assignment</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Time coordinate</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>UTC</dt>
+                            <dd>Coordinated Universal Time — standard time coordinate for satellite windows and model output.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Voronoi cell search structure</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>KD-tree</dt>
+                            <dd><em>k</em>-dimensional tree — spatial search structure used to assign satellite pixels to nearest Voronoi cell centers.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">File contract, parallel I/O &amp; execution</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Scientific file format</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>NetCDF</dt>
+                            <dd>Network Common Data Form — self-describing binary file standard for gridded and unstructured Earth-science datasets.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>CDF-5</dt>
+                            <dd>NetCDF 64-bit Data Format (Classic Model Version 5) — binary NetCDF variant supported by MPAS's SMIOL reader.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Model input/output subsystem</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>I/O</dt>
+                            <dd>Input/Output — reading and writing model data streams and observation contract files.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>SMIOL</dt>
+                            <dd>Simple MPAS Input/Output Layer — parallel I/O subsystem used by MPAS to read CDF-5 streams.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Distributed parallel runtime</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>MPI</dt>
+                            <dd>Message Passing Interface — distributed-memory parallel computing standard used to run MPAS-GOCART2G.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Conservative regridding</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>ESMF</dt>
+                        <dd>Earth System Modeling Framework — software infrastructure providing conservative regridding weight generation.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>SCRIP</dt>
+                        <dd>Spherical Coordinate Remapping and Interpolation Package — grid-description convention consumed by ESMF weight generation.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Evaluation, figures &amp; provenance</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Evaluation &amp; plotting stack</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>DAVINCI</dt>
+                            <dd>Data Analysis and Visual Intelligence for Climate/Chemistry — NSF NCAR plotting and model-evaluation framework built on MONET.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>MONET</dt>
+                            <dd>Model and Observation Evaluation Toolkit — underlying Python evaluation architecture for DAVINCI.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Statistical verification metric</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>RMSE</dt>
+                            <dd>Root-Mean-Square Error — standard statistical measure of prediction error magnitude against reference observations.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Publication figure format</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>PDF</dt>
+                            <dd>Portable Document Format — final publication deliverable format for composed MPAS-LARC figures.</dd>
+                          </div>
+                        </dl>
+                      </div>
+
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Cryptographic provenance</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>SHA-256</dt>
+                            <dd>Secure Hash Algorithm 256-bit — cryptographic digest recorded in provenance manifests for inputs, code, and figures.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>CDF-5</dt>
-                <dd>NetCDF 64-bit Data Format (Classic Model Version 5) — binary NetCDF format supported by MPAS's SMIOL reader.</dd>
+
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Participating agencies &amp; research institutions</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">U.S. civil space agency &amp; centers</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>NASA</dt>
+                        <dd>National Aeronautics and Space Administration — U.S. civil space agency operating CERES, MODIS, VIIRS archives, and AERONET.</dd>
+                      </div>
+                    </dl>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">CERES &amp; SARB host field center</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>LaRC</dt>
+                            <dd>Langley Research Center — NASA field center in Hampton, Virginia hosting CERES and SARB.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Global aerosol reanalysis office</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>GMAO</dt>
+                            <dd>Global Modeling and Assimilation Office — NASA Goddard office producing MERRA-2 and hosting GEOS-ESM.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Atmospheric &amp; dynamical-core laboratories</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Lead atmospheric modeling center</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>NSF NCAR</dt>
+                            <dd>U.S. National Science Foundation National Center for Atmospheric Research — co-developer of MPAS and upstream host of MPAS-GOCART2G and DAVINCI.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">MPAS dynamical-core co-developer</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>LANL</dt>
+                            <dd>Los Alamos National Laboratory — co-developer of the MPAS modeling framework.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">European meteorological reanalysis center</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>ECMWF</dt>
+                        <dd>European Centre for Medium-Range Weather Forecasts — producer of the ERA5 meteorological reanalysis.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>CERES</dt>
-                <dd>Clouds and the Earth's Radiant Energy System — NASA satellite mission measuring Earth's broadband radiation budget.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>CESM3</dt>
-                <dd>Community Earth System Model, Version 3 — coupled climate model coordinated by NSF NCAR.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>CRS</dt>
-                <dd>Clouds and Radiative Swath — CERES Level-2 footprint-scale vertical radiative flux product produced by SARB.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>DAVINCI</dt>
-                <dd>Data Analysis and Visual Intelligence for Climate/Chemistry — NSF NCAR plotting and model-evaluation framework built on MONET.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>EBAF</dt>
-                <dd>Energy Balanced and Filled — CERES Level-3 climate data record of TOA and surface radiative fluxes.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>ECMWF</dt>
-                <dd>European Centre for Medium-Range Weather Forecasts — producer of the ERA5 meteorological reanalysis.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>ERA5</dt>
-                <dd>Fifth-Generation ECMWF Reanalysis — global atmospheric meteorological reanalysis.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>ESMF</dt>
-                <dd>Earth System Modeling Framework — software infrastructure providing conservative regridding weight generation.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>FDDA</dt>
-                <dd>Four-Dimensional Data Assimilation — meteorological analysis nudging capability inside MPAS-A.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>FINN</dt>
-                <dd>Fire INventory from NCAR — global open biomass-burning emissions dataset.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>GEOS-ESM</dt>
-                <dd>Goddard Earth Observing System – Earth System Modeling — NASA framework hosting GOCART-2G.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>GFS</dt>
-                <dd>Global Forecast System — operational global meteorological analysis and forecast model.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>GMAO</dt>
-                <dd>Global Modeling and Assimilation Office — NASA Goddard office producing MERRA-2.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>GOCART-2G</dt>
-                <dd>Goddard Chemistry Aerosol Radiation and Transport, Second Generation — bulk multi-component aerosol module.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>I/O</dt>
-                <dd>Input/Output — reading and writing model data streams and files.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>KD-tree</dt>
-                <dd><em>k</em>-dimensional tree — spatial search structure used to assign satellite pixels to nearest Voronoi cell centers.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>km</dt>
-                <dd>Kilometers — horizontal mesh resolution and pixel-scale unit (1,000 meters).</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>L2</dt>
-                <dd>Level 2 — swath-level geophysical satellite retrieval products prior to global gridding.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>LANL</dt>
-                <dd>Los Alamos National Laboratory — co-developer of the MPAS modeling framework.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>LARC</dt>
-                <dd>Langley Aerosol, Radiation, and Clouds — the project suffix of MPAS-LARC.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>LaRC</dt>
-                <dd>Langley Research Center — NASA field center in Hampton, Virginia hosting CERES and SARB.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MATCH</dt>
-                <dd>Model of Atmospheric Transport and Chemistry — aerosol transport and assimilation model historically used in CERES SARB.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MERRA-2</dt>
-                <dd>Modern-Era Retrospective analysis for Research and Applications, Version 2 — NASA global atmospheric and aerosol reanalysis.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MODIS</dt>
-                <dd>Moderate Resolution Imaging Spectroradiometer — passive Earth-observing imager aboard NASA's Terra and Aqua satellites.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MONET</dt>
-                <dd>Model and Observation Evaluation Toolkit — underlying Python evaluation architecture for DAVINCI.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MPAS / MPAS-A</dt>
-                <dd>Model for Prediction Across Scales / Model for Prediction Across Scales–Atmosphere — unstructured spherical Voronoi-mesh atmospheric model.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MPAS-GOCART2G</dt>
-                <dd>Coupled MPAS-A and GOCART-2G atmospheric aerosol model; Broomfield Digital's public GitHub fork of <code>NCAR/MPAS-GOCART2G</code>.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MPAS-LARC</dt>
-                <dd>Model for Prediction Across Scales — Langley Aerosol, Radiation, and Clouds — Broomfield Digital's project name.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MPI</dt>
-                <dd>Message Passing Interface — distributed-memory parallel computing standard used to run MPAS-GOCART2G.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MSA</dt>
-                <dd>Methanesulfonic Acid — particulate oxidation product of marine dimethyl sulfide scaled alongside aerosol tracers.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>NASA</dt>
-                <dd>National Aeronautics and Space Administration — U.S. civil space agency operating CERES, MODIS, VIIRS archives, and AERONET.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>NetCDF</dt>
-                <dd>Network Common Data Form — self-describing binary file standard for gridded and unstructured Earth-science datasets.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>nm</dt>
-                <dd>Nanometers — optical wavelength unit (10⁻⁹ meters); aerosol optical depth is referenced at 550 nm.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>NOAA-20</dt>
-                <dd>National Oceanic and Atmospheric Administration–20 — polar-orbiting weather and environmental satellite carrying VIIRS.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>NSF NCAR</dt>
-                <dd>U.S. National Science Foundation National Center for Atmospheric Research — co-developer of MPAS, upstream host of MPAS-GOCART2G and DAVINCI.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>PDF</dt>
-                <dd>Portable Document Format — final publication deliverable format for MPAS-LARC figures.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>PPI</dt>
-                <dd>Pixels Per Inch — minimum raster resolution (300 PPI) enforced for map data layers in delivered PDF figures.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>RMSE</dt>
-                <dd>Root-Mean-Square Error — standard statistical measure of prediction error magnitude against reference observations.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>RRTMG</dt>
-                <dd>Rapid Radiative Transfer Model for General Circulation Models — shortwave and longwave radiation parameterization coupled to GOCART-2G.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>RTM</dt>
-                <dd>Radiative Transfer Model — physical solver computing radiative fluxes through atmospheric layers (such as the Langley Fu-Liou RTM).</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>SARB</dt>
-                <dd>Surface and Atmosphere Radiation Budget — NASA CERES working group computing vertical radiative flux profiles from surface to TOA.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>SCRIP</dt>
-                <dd>Spherical Coordinate Remapping and Interpolation Package — grid-description file convention used by ESMF weight generation.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>SHA-256</dt>
-                <dd>Secure Hash Algorithm 256-bit — cryptographic digest recorded in provenance manifests for inputs, code, and figures.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>SMIOL</dt>
-                <dd>Simple MPAS Input/Output Layer — parallel I/O subsystem used by MPAS to read CDF-5 streams.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>SNPP</dt>
-                <dd>Suomi National Polar-orbiting Partnership — polar-orbiting environmental satellite carrying VIIRS.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>SYN1deg</dt>
-                <dd>Synoptic 1-Degree — CERES Level-3 hourly, 1° × 1° gridded surface, atmospheric, and TOA radiative flux product.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>Tg</dt>
-                <dd>Teragrams — global aerosol mass burden unit (10¹² grams, or one million metric tons).</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>TOA</dt>
-                <dd>Top of the Atmosphere — upper boundary where CERES radiometers directly measure broadband incoming and outgoing fluxes.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>UTC</dt>
-                <dd>Coordinated Universal Time — standard time coordinate for satellite windows and model output.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>VIIRS</dt>
-                <dd>Visible Infrared Imaging Radiometer Suite — passive Earth-observing radiometer aboard SNPP and NOAA-20 satellites.</dd>
-              </div>
-            </dl>
+            </div>
           </section>
         </article>
       </div>

@@ -177,27 +177,31 @@
               interact through 547 reactions (361 Arrhenius, 31 Troe falloff, 13 aerosol surface,
               and 142 cell-parameterized rates including 123 photolysis and 17 heterogeneous
               reactions). Chemical lifetimes in a single grid cell span more than sixteen orders of
-              magnitude: from <code>1.2 × 10⁻⁹</code> seconds (s) for electronically excited atomic
-              oxygen (O(¹D)) to <code>0.16 s</code> for the hydroxyl radical (OH),
-              <code>4 s</code> for the nitrate radical (NO₃), <code>6 s</code> for the hydroperoxyl
-              radical (HO₂), and over <code>3.15 × 10⁷ s</code> (one year) for long-lived trace
-              gases. An explicit Euler step over a 600 s host interval would require
-              <code>2.5 × 10¹¹</code> steps purely for linear stability.
+              magnitude: from <span class="math">1.2 × 10<sup>−9</sup> s</span> for electronically
+              excited atomic oxygen (O(<sup>1</sup>D)) to <span class="math">0.16 s</span> for the
+              hydroxyl radical (OH), <span class="math">4 s</span> for the nitrate radical
+              (NO<sub>3</sub>), <span class="math">6 s</span> for the hydroperoxyl radical
+              (HO<sub>2</sub>), and over <span class="math">3.15 × 10<sup>7</sup> s</span> (one year)
+              for long-lived trace gases. An explicit Euler step over a 600 s host interval would
+              require <span class="math">2.5 × 10<sup>11</sup></span> steps purely for linear
+              stability.
             </p>
             <p>
               Because atmospheric models advance physics and chemistry via operator splitting over
-              repeated short intervals of length <code>Δt</code> (typically 30 s to 1,800 s, holding
-              photolysis rates fixed across each interval), chemistry integration dominates runtime
-              in coupled chemistry–climate models such as the Community Atmosphere Model with
-              Chemistry (CAM-Chem) and the U.S. National Science Foundation National Center for
-              Atmospheric Research (NSF NCAR) Model Independent Chemistry Module (MICM), part of the
-              Multi-Scale Infrastructure for Chemistry and Aerosols (MUSICA).
+              repeated short intervals of length <span class="math">Δ<i>t</i></span> (typically 30 s
+              to 1,800 s, holding photolysis rates fixed across each interval), chemistry integration
+              dominates runtime in coupled chemistry–climate models such as the Community Atmosphere
+              Model with Chemistry (CAM-Chem) and the U.S. National Science Foundation National
+              Center for Atmospheric Research (NSF NCAR) Model Independent Chemistry Module (MICM),
+              part of the Multi-Scale Infrastructure for Chemistry and Aerosols (MUSICA).
             </p>
             <p>
               A common library pattern—restarting an adaptive Rosenbrock solver at
-              <code>h₀ = 10⁻⁶ Δt</code> with maximum step-growth factor <code>f = 6</code> at the
-              start of every host interval—creates an unavoidable mathematical floor: eight
-              maximal-growth steps cover only <code>(6⁸ − 1) / (5 × 10⁶) ≈ 33.6%</code> of the
+              <span class="math"><i>h</i><sub>0</sub> = 10<sup>−6</sup>&thinsp;Δ<i>t</i></span> with
+              maximum step-growth factor <span class="math"><i>f</i> = 6</span> at the start of every
+              host interval—creates an unavoidable mathematical floor: eight maximal-growth steps
+              cover only
+              <span class="math">(6<sup>8</sup> − 1) / (5 × 10<sup>6</sup>) ≈ 33.6%</span> of the
               interval, forcing at least <strong>nine accepted steps per interval</strong> even when
               chemical rates barely changed from the previous step. Meanwhile, single-step backward
               Euler (the default CAM-Chem solver) avoids initialization overhead at only two Newton
@@ -246,11 +250,13 @@
               >
               <figcaption>
                 <strong>Figure 1.</strong> Across consecutive host-model intervals
-                <code>[Tₘ, Tₘ₊₁]</code> and <code>[Tₘ₊₁, Tₘ₊₂]</code>, a restarting Rosenbrock
-                loop discards step and filter state at each boundary and pays an eight-step ramp
-                plus an asymmetric ninth step. Retaining <code>h</code> and H211b filter memory
-                with divisor quantization lets the solver march cleanly across intervals in equal
-                steps.
+                <span class="math">[<i>T</i><sub><i>m</i></sub>, <i>T</i><sub><i>m</i>+1</sub>]</span>
+                and
+                <span class="math">[<i>T</i><sub><i>m</i>+1</sub>, <i>T</i><sub><i>m</i>+2</sub>]</span>,
+                a restarting Rosenbrock loop discards step and filter state at each boundary and pays
+                an eight-step ramp plus an asymmetric ninth step. Retaining
+                <span class="math"><i>h</i></span> and H211b filter memory with divisor quantization
+                lets the solver march cleanly across intervals in equal steps.
               </figcaption>
             </figure>
 
@@ -260,46 +266,51 @@
                 Because Rosenbrock methods are linearly implicit one-step integrators (descending
                 from Rosenbrock 1963 and widely deployed in Kinetic PreProcessor [KPP] and MICM
                 solvers), every stage evaluates only the current state, step size, and frozen rates
-                using one shared Jacobian matrix factorization <code>I / (hγ) − J</code> and three
-                triangular solves. On TS1 (1,932 Jacobian nonzeros, 2,520 entries after unpivoted
-                minimum-degree LU fill), one fresh ROS3 step costs approximately 28,920
-                multiply-adds per cell, and rate jumps at photolysis boundaries require no multistep
-                reinitialization.
+                using one shared Jacobian matrix factorization
+                <span class="math"><i>I</i>/(<i>hγ</i>) − <i>J</i></span> and three triangular
+                solves. On TS1 (1,932 Jacobian nonzeros, 2,520 entries after unpivoted minimum-degree
+                LU fill), one fresh ROS3 step costs approximately 28,920 multiply-adds per cell, and
+                rate jumps at photolysis boundaries require no multistep reinitialization.
               </li>
               <li>
                 <strong>Retained step size and Söderlind H211b digital filter history.</strong>
                 Each cell group (32 grid cells sharing one internal step size in the benchmarks)
-                carries both its proposed step <code>h</code> and the second-order digital filter
-                memory <code>(err₋, h₋)</code> of Söderlind's <strong>H211b</strong> step-size
-                controller across host-interval boundaries. Retaining controller memory damps
-                step-size oscillations caused by alternating local-error estimator coefficients and
-                avoids re-entering the filter's startup transient after every short interval. On
-                rejected steps, the solver switches to the elementary reduction factor (bounded to
-                <code>[0.2, 6]</code>, dropping by <code>1/10</code> on the third consecutive
-                rejection and prohibiting growth immediately after a rejection).
+                carries both its proposed step <span class="math"><i>h</i></span> and the
+                second-order digital filter memory
+                <span class="math">(err<sub>−</sub>, <i>h</i><sub>−</sub>)</span> of Söderlind's
+                <strong>H211b</strong> step-size controller across host-interval boundaries.
+                Retaining controller memory damps step-size oscillations caused by alternating
+                local-error estimator coefficients and avoids re-entering the filter's startup
+                transient after every short interval. On rejected steps, the solver switches to the
+                elementary reduction factor (bounded to <span class="math">[0.2, 6]</span>, dropping
+                by <span class="math">1/10</span> on the third consecutive rejection and prohibiting
+                growth immediately after a rejection).
               </li>
               <li>
                 <strong>Interval divisor quantization with clean endpoint handling.</strong>
                 Every step proposal—accepted or rejected—is rounded down to the largest exact
-                divisor of the host interval, <code>Q(h) = Δt / ⌈Δt / h⌉</code>. Rounding never
-                increases a mathematical proposal and shrinks it by strictly less than a factor of
-                two. By convexity of fourth powers, equal steps minimize the sum of third-order
-                local-error bounds over an interval (for example, replacing
-                <code>(0.45, 0.45, 0.10) Δt</code> with three equal steps cuts the fourth-power sum
-                by a factor of 2.2). When mid-interval changes force a shortened final step
-                (shortened by more than <code>10⁻⁸</code> relative), its endpoint snaps exactly to
-                <code>Tₘ₊₁</code> and that shortened step is excluded from H211b memory so the next
-                interval keeps the unshortened proposal.
+                divisor of the host interval,
+                <span class="math"><i>Q</i>(<i>h</i>) = Δ<i>t</i> / ⌈Δ<i>t</i> / <i>h</i>⌉</span>.
+                Rounding never increases a mathematical proposal and shrinks it by strictly less than
+                a factor of two. By convexity of fourth powers, equal steps minimize the sum of
+                third-order local-error bounds over an interval (for example, replacing
+                <span class="math">(0.45, 0.45, 0.10)&thinsp;Δ<i>t</i></span> with three equal
+                steps cuts the fourth-power sum by a factor of 2.2). When mid-interval changes force
+                a shortened final step (shortened by more than
+                <span class="math">10<sup>−8</sup></span> relative), its endpoint snaps exactly to
+                <span class="math"><i>T</i><sub><i>m</i>+1</sub></span> and that shortened step is
+                excluded from H211b memory so the next interval keeps the unshortened proposal.
               </li>
               <li>
-                <strong>Threshold-matched absolute tolerance (<code>atol = rtol · a</code>).</strong>
+                <strong>Threshold-matched absolute tolerance (<span class="math">atol = rtol · <i>a</i></span>).</strong>
                 In a weighted root-mean-square (RMS) acceptance norm over all species–cell
-                components, setting the absolute tolerance <code>atol</code> equal to the relative
-                tolerance <code>rtol</code> times the accuracy assessment concentration floor
-                (<code>a = 10⁻¹⁴</code> moles per cubic meter [mol m⁻³]) equalizes absolute and
-                relative weights right at the floor. Low-concentration reactive species stay under
-                meaningful relative control without burning steps chasing precision far below the
-                assessment threshold.
+                components, setting the absolute tolerance <span class="math">atol</span> equal to
+                the relative tolerance <span class="math">rtol</span> times the accuracy assessment
+                concentration floor
+                (<span class="math"><i>a</i> = 10<sup>−14</sup> mol m<sup>−3</sup></span>) equalizes
+                absolute and relative weights right at the floor. Low-concentration reactive species
+                stay under meaningful relative control without burning steps chasing precision far
+                below the assessment threshold.
               </li>
             </ol>
 
@@ -308,32 +319,37 @@
               <a href="https://github.com/davidfillmore/Fast-ODE-Atmospheric-Chem" rel="noopener noreferrer">GitHub repository</a>
               also includes a constrained-system Differential-Algebraic Equation (DAE) extension
               using the three-stage stiffly accurate Rosenbrock method <strong>RODAS3</strong>
-              (supporting singular mass matrices <code>M</code> alongside unconstrained ODEs), while
-              the ESS Open Archive preprint focuses on the unconstrained ROS3 interval solver
-              against MICM and CAM-Chem baselines.
+              (supporting singular mass matrices <span class="math"><i>M</i></span> alongside
+              unconstrained ODEs), while the ESS Open Archive preprint focuses on the unconstrained
+              ROS3 interval solver against MICM and CAM-Chem baselines.
             </p>
           </section>
 
           <section class="article-section" id="results">
             <h2>MOZART-TS1 benchmark results</h2>
             <p>
-              All three solvers—the proposed <code>Algorithm(ROS3)</code>, a restarting ROS3
-              baseline reproducing MICM's default loop, and CAM-Chem's backward Euler Newton
-              solver—share the exact same pure-Python TS1 mechanism, sparse Jacobian, and SuperLU
-              linear algebra across <strong>eleven scenarios</strong> spanning fixed-photolysis 30 s
-              steps (<code>tier1-30s</code>), 24-hour and 48-hour diurnal cycles at 5-, 10-, 15-,
-              20-, and 30-minute host intervals, and clean, polluted, tropical, summer, and
-              high-latitude winter regimes (first 64 cells per scenario in two groups of 32,
-              compared against converged six-stage Rosenbrock references at
-              <code>rtol = 10⁻¹⁰</code>, <code>atol = 10⁻²³ mol m⁻³</code>).
+              All three solvers—the proposed ROS3 algorithm, a restarting ROS3 baseline reproducing
+              MICM's default loop, and CAM-Chem's backward Euler Newton solver—share the exact same
+              pure-Python TS1 mechanism, sparse Jacobian, and SuperLU linear algebra across
+              <strong>eleven scenarios</strong> spanning fixed-photolysis 30 s steps
+              (<code>tier1-30s</code>), 24-hour and 48-hour diurnal cycles at 5-, 10-, 15-, 20-, and
+              30-minute host intervals, and clean, polluted, tropical, summer, and high-latitude
+              winter regimes (first 64 cells per scenario in two groups of 32, compared against
+              converged six-stage Rosenbrock references at
+              <span class="math">rtol = 10<sup>−10</sup></span>,
+              <span class="math">atol = 10<sup>−23</sup> mol m<sup>−3</sup></span>).
             </p>
             <p>
-              Accuracy is scored via decimal accuracy <code>D = −log₁₀(E)</code>, where
-              <code>E</code> is the pooled RMS relative error across all species–cell–time samples
-              above <code>a = 10⁻¹⁴ mol m⁻³</code> (so <code>D = 2</code> corresponds to 1% error
-              and <code>D = 3</code> to 0.1%). <strong>Criterion 2</strong> requires at most 1%
-              pooled RMS error and 10% for every assessed species; <strong>Criterion 3</strong>
-              requires at most 0.1% pooled and 1% per species across all eleven scenarios.
+              Accuracy is scored via decimal accuracy
+              <span class="math"><i>D</i> = −log<sub>10</sub>(<i>E</i>)</span>, where
+              <span class="math"><i>E</i></span> is the pooled RMS relative error across all
+              species–cell–time samples above
+              <span class="math"><i>a</i> = 10<sup>−14</sup> mol m<sup>−3</sup></span> (so
+              <span class="math"><i>D</i> = 2</span> corresponds to 1% error and
+              <span class="math"><i>D</i> = 3</span> to 0.1%). <strong>Criterion 2</strong> requires
+              at most 1% pooled RMS error and 10% for every assessed species;
+              <strong>Criterion 3</strong> requires at most 0.1% pooled and 1% per species across all
+              eleven scenarios.
             </p>
 
             <div class="stat-grid" aria-label="MOZART-TS1 benchmark summary metrics">
@@ -372,8 +388,8 @@
                   <tr>
                     <th scope="col">Criterion</th>
                     <th scope="col">Solver configuration</th>
-                    <th scope="col">rtol</th>
-                    <th scope="col">Mean D · lowest D · worst species</th>
+                    <th scope="col"><span class="math">rtol</span></th>
+                    <th scope="col">Mean <span class="math"><i>D</i></span> · lowest <span class="math"><i>D</i></span> · worst species</th>
                     <th scope="col" class="num">Steps</th>
                     <th scope="col" class="num">Rej.</th>
                     <th scope="col" class="num">Work (k)</th>
@@ -382,8 +398,8 @@
                 <tbody>
                   <tr>
                     <td>Criterion 2</td>
-                    <td><strong>Proposed ROS3 (<code>atol = rtol · a</code>)</strong></td>
-                    <td><code>10⁻²</code></td>
+                    <td><strong>Proposed ROS3 (<span class="math">atol = rtol · <i>a</i></span>)</strong></td>
+                    <td><span class="math">10<sup>−2</sup></span></td>
                     <td>3.41 · 2.70 · ISOP 1.80</td>
                     <td class="num"><strong>2.67</strong></td>
                     <td class="num">0.25</td>
@@ -391,8 +407,8 @@
                   </tr>
                   <tr>
                     <td>Criterion 2</td>
-                    <td>Restarting ROS3 (<code>atol = 10⁻¹⁵</code>, least cost)</td>
-                    <td><code>3×10⁻²</code></td>
+                    <td>Restarting ROS3 (<span class="math">atol = 10<sup>−15</sup></span>, least cost)</td>
+                    <td><span class="math">3 × 10<sup>−2</sup></span></td>
                     <td>3.24 · 2.32 · ISOP 1.01</td>
                     <td class="num">9.40</td>
                     <td class="num">0.00</td>
@@ -400,8 +416,8 @@
                   </tr>
                   <tr>
                     <td>Criterion 3</td>
-                    <td><strong>Proposed ROS3 (<code>atol = rtol · a</code>)</strong></td>
-                    <td><code>5×10⁻³</code></td>
+                    <td><strong>Proposed ROS3 (<span class="math">atol = rtol · <i>a</i></span>)</strong></td>
+                    <td><span class="math">5 × 10<sup>−3</sup></span></td>
                     <td>3.65 · 3.21 · ISOP 2.12</td>
                     <td class="num"><strong>3.96</strong></td>
                     <td class="num">0.53</td>
@@ -409,8 +425,8 @@
                   </tr>
                   <tr>
                     <td>Criterion 3</td>
-                    <td>Restarting ROS3 (<code>atol = 10⁻¹⁵</code>, least cost)</td>
-                    <td><code>3×10⁻⁴</code></td>
+                    <td>Restarting ROS3 (<span class="math">atol = 10<sup>−15</sup></span>, least cost)</td>
+                    <td><span class="math">3 × 10<sup>−4</sup></span></td>
                     <td>4.07 · 3.34 · ISOP 2.12</td>
                     <td class="num">11.53</td>
                     <td class="num">0.00</td>
@@ -418,8 +434,8 @@
                   </tr>
                   <tr>
                     <td>Criterion 3</td>
-                    <td>Restarting ROS3 (<code>atol = rtol · a</code>)</td>
-                    <td><code>10⁻³</code></td>
+                    <td>Restarting ROS3 (<span class="math">atol = rtol · <i>a</i></span>)</td>
+                    <td><span class="math">10<sup>−3</sup></span></td>
                     <td>3.97 · 3.24 · ISOP 2.02</td>
                     <td class="num">12.45</td>
                     <td class="num">0.40</td>
@@ -428,7 +444,7 @@
                   <tr>
                     <td>None met</td>
                     <td>Backward Euler (CAM-Chem default, 1 step)</td>
-                    <td><code>10⁻⁶</code></td>
+                    <td><span class="math">10<sup>−6</sup></span></td>
                     <td>0.36 · −0.51 · ISOP −1.92</td>
                     <td class="num">1.00</td>
                     <td class="num">0.00</td>
@@ -440,21 +456,22 @@
 
             <h3>Backward Euler sub-stepping at matched accuracy</h3>
             <p>
-              Tightening Backward Euler's Newton tolerances (<code>rtol = 10⁻⁶</code>,
-              <code>atol = 10⁻¹⁵ mol m⁻³</code>) changes its mean decimal accuracy only from 0.36
-              to 0.38 digits, confirming that first-order time-discretization error—not nonlinear
-              Newton convergence—dominates the error. Subdividing each host interval into equal
-              sub-steps recovers first-order convergence (+0.6 digits per 4× refinement once in the
-              asymptotic regime), but reaching Criterion 2 requires 4, 64, and 256 sub-steps on
-              <code>tier1-30s</code>, <code>diurnal-10min</code>, and <code>diurnal-30min</code>—costing
-              <strong>4.5×, 55×, and 96×</strong> more arithmetic than the proposed ROS3 solver.
+              Tightening Backward Euler's Newton tolerances (<span class="math">rtol = 10<sup>−6</sup></span>,
+              <span class="math">atol = 10<sup>−15</sup> mol m<sup>−3</sup></span>) changes its mean
+              decimal accuracy only from 0.36 to 0.38 digits, confirming that first-order
+              time-discretization error—not nonlinear Newton convergence—dominates the error.
+              Subdividing each host interval into equal sub-steps recovers first-order convergence
+              (+0.6 digits per 4× refinement once in the asymptotic regime), but reaching Criterion 2
+              requires 4, 64, and 256 sub-steps on <code>tier1-30s</code>, <code>diurnal-10min</code>,
+              and <code>diurnal-30min</code>—costing <strong>4.5×, 55×, and 96×</strong> more
+              arithmetic than the proposed ROS3 solver.
             </p>
 
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th scope="col">Scenario (Δt)</th>
+                    <th scope="col">Scenario (<span class="math">Δ<i>t</i></span>)</th>
                     <th scope="col">Sub-steps for Criterion 2 (BE)</th>
                     <th scope="col" class="num">BE Work (k)</th>
                     <th scope="col" class="num">Proposed ROS3 Work (k)</th>
@@ -493,7 +510,7 @@
             <p>
               To avoid attributing gains to the wrong mechanism, the paper isolates each component
               across all eleven scenarios and compares variants at equal interpolated mean decimal
-              accuracy (<code>D = 3.0, 3.5, 4.0, 4.5</code>):
+              accuracy (<span class="math"><i>D</i> = 3.0, 3.5, 4.0, 4.5</span>):
             </p>
 
             <div class="table-wrap">
@@ -508,22 +525,22 @@
                 <tbody>
                   <tr>
                     <td>Replace H211b with elementary controller</td>
-                    <td><strong>1.11×, 1.39×, 1.37×</strong> attempts (at D = 3, 3.5, 4); 2.2×–3.4× more rejections</td>
+                    <td><strong>1.11×, 1.39×, 1.37×</strong> attempts (at <span class="math"><i>D</i> = 3, 3.5, 4</span>); 2.2×–3.4× more rejections</td>
                     <td>H211b cuts both step attempts (10–28%) and step rejections (to 0.29–0.46×).</td>
                   </tr>
                   <tr>
                     <td>Reset H211b filter memory at every interval</td>
-                    <td><strong>1.42×, 1.37×</strong> attempts (at D = 3.5, 4), matching the elementary rule</td>
+                    <td><strong>1.42×, 1.37×</strong> attempts (at <span class="math"><i>D</i> = 3.5, 4</span>), matching the elementary rule</td>
                     <td>H211b's entire measured advantage vanishes unless its history is retained across intervals.</td>
                   </tr>
                   <tr>
                     <td>Remove interval divisor quantization</td>
-                    <td><strong>1.61×, 1.56×</strong> attempts (at D = 3.5, 4)</td>
+                    <td><strong>1.61×, 1.56×</strong> attempts (at <span class="math"><i>D</i> = 3.5, 4</span>)</td>
                     <td>Rounding proposals down to exact interval divisors measurably improves work at equal accuracy.</td>
                   </tr>
                   <tr>
                     <td>Restarting ROS3 baseline (interpolated)</td>
-                    <td><strong>3.2×</strong> (at D = 3.5), <strong>1.9×</strong> (at D = 4.0), <strong>1.4×</strong> (at D = 4.5)</td>
+                    <td><strong>3.2×</strong> (at <span class="math"><i>D</i> = 3.5</span>), <strong>1.9×</strong> (at <span class="math"><i>D</i> = 4.0</span>), <strong>1.4×</strong> (at <span class="math"><i>D</i> = 4.5</span>)</td>
                     <td>Initialization savings are largest at practical climate tolerances and narrow at very tight accuracy.</td>
                   </tr>
                 </tbody>
@@ -535,13 +552,14 @@
               <p>
                 Across 132 proposed and restarting solver runs on TS1, <strong>isoprene (ISOP)</strong>
                 had the worst RMS relative error in 96 runs, with its oxidation products
-                (hydroxy-aldehyde [HYDRALD], methacrolein [MACR], methyl vinyl ketone [MVK], and
+                (methyl vinyl ketone [MVK], methacrolein [MACR], hydroxy-aldehyde [HYDRALD], and
                 isoprene peroxy radicals), monoterpene/aromatic peroxy radicals, bromine oxide
-                (BRO), hypobromous acid (HOBr), and peroxynitric acid (HO₂NO₂) limiting the rest.
-                <strong>Ozone (O₃) limited zero runs.</strong> Because requested tolerances alone
-                do not imply equivalent accuracy across solvers—and high concentration floors hide
-                trace-species error—fair chemistry-solver comparisons must report the assessment
-                threshold, both pooled and worst-species accuracy, and which species sets the bound.
+                (BRO), hypobromous acid (HOBr), and peroxynitric acid (HO<sub>2</sub>NO<sub>2</sub>)
+                limiting the rest. <strong>Ozone (O<sub>3</sub>) limited zero runs.</strong> Because
+                requested tolerances alone do not imply equivalent accuracy across solvers—and high
+                concentration floors hide trace-species error—fair chemistry-solver comparisons must
+                report the assessment threshold, both pooled and worst-species accuracy, and which
+                species sets the bound.
               </p>
             </div>
 
@@ -580,18 +598,20 @@
               <li>
                 <strong>Cell sampling and grouped error norms.</strong>
                 Benchmarks score the first 64 of each scenario's 1,000 cells in groups of 32
-                (<code>N_g = 6,688</code> species–cell components per group). Larger cell ensembles
-                could expose stricter worst-species outliers, and the grouped RMS norm allows an
-                individual cell's normalized estimate up to <code>√32 ≈ 5.7</code> when other cells
+                (<span class="math"><i>N</i><sub><i>g</i></sub> = 6,688</span> species–cell
+                components per group). Larger cell ensembles could expose stricter worst-species
+                outliers, and the grouped RMS norm allows an individual cell's normalized estimate up
+                to <span class="math">√<span class="radicand">32</span> ≈ 5.7</span> when other cells
                 in its group are quiet.
               </li>
               <li>
                 <strong>Incomplete analytical theory for controller history and absolute tolerance.</strong>
                 While alternating-coefficient filter theory explains one damping mechanism of H211b,
                 a general analytical error bound covering irregular nonlinear transients after rate
-                switches—and explaining why a fixed <code>a / 10 = 10⁻¹⁵ mol m⁻³</code> performs
-                comparably to <code>atol = rtol · a</code> on TS1—remains an open mathematical
-                question.
+                switches—and explaining why a fixed
+                <span class="math"><i>a</i>/10 = 10<sup>−15</sup> mol m<sup>−3</sup></span> performs
+                comparably to <span class="math">atol = rtol · <i>a</i></span> on TS1—remains an open
+                mathematical question.
               </li>
               <li>
                 <strong>Endpoint clipping versus positivity-preserving schemes.</strong>
@@ -672,135 +692,285 @@
           <section class="article-section" id="acronyms">
             <h2>Acronyms &amp; definitions</h2>
             <p>
-              Complete reference for every acronym, chemical species abbreviation, and numerical
-              term used on this page:
+              Organized hierarchically by mathematical formulation, modeling software stack,
+              chemical family, and archival metadata—from top-level frameworks and parent concepts
+              down to specific methods, species, and standards:
             </p>
-            <dl class="glossary-list">
-              <div class="glossary-entry">
-                <dt>atol</dt>
-                <dd>Absolute tolerance — concentration scale (in mol m⁻³) governing error weights for small species concentrations.</dd>
+
+            <div class="glossary-tree">
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Mathematical formulation &amp; numerical integration</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Differential equation problem classes</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>ODE</dt>
+                        <dd>Ordinary Differential Equation — unconstrained initial-value system governing chemical species concentrations over time.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>DAE</dt>
+                        <dd>Differential-Algebraic Equation — constrained extension of the form <span class="math"><i>M</i>&thinsp;<i>y</i>′ = <i>f</i>(<i>y</i>)</span> with singular mass matrix <span class="math"><i>M</i></span>.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Implicit time-integration methods</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Rosenbrock linearly implicit solvers</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>ROS3</dt>
+                            <dd>Three-stage, third-order linearly implicit Rosenbrock method with embedded second-order error estimator.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt>RODAS3</dt>
+                            <dd>Three-stage, third-order stiffly accurate Rosenbrock method included in <code>fastode</code> for constrained DAE systems.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">First-order reference baseline</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>BE</dt>
+                            <dd>Backward Euler — first-order implicit time-integration method solved via Newton iteration in CAM-Chem.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Adaptive step control &amp; accuracy metrics</h4>
+                    <div class="glossary-leaf-groups">
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Digital step-size filter</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>H211b</dt>
+                            <dd>Söderlind's second-order digital low-pass step-size control filter carrying prior step size and error history.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                      <div class="glossary-leaf-group">
+                        <h5 class="glossary-leaf-title">Weighted norm &amp; tolerance scaling</h5>
+                        <dl class="glossary-items">
+                          <div class="glossary-item">
+                            <dt>RMS</dt>
+                            <dd>Root-Mean-Square — quadratic mean used for pooled and per-species relative accuracy metrics and weighted step norms.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt><span class="math">rtol</span></dt>
+                            <dd>Relative tolerance — dimensionless fractional accuracy target in the weighted step-acceptance norm.</dd>
+                          </div>
+                          <div class="glossary-item">
+                            <dt><span class="math">atol</span></dt>
+                            <dd>Absolute tolerance — concentration scale governing error weights for small concentrations, set via <span class="math">atol = rtol · <i>a</i></span>.</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Sparse linear algebra</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>LU</dt>
+                        <dd>Lower–Upper triangular matrix factorization — sparse direct decomposition applied to <span class="math"><i>I</i>/(<i>hγ</i>) − <i>J</i></span>.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>SuperLU</dt>
+                        <dd>Supernodal Lower–Upper factorization library — concrete sparse direct solver used via SciPy in the Python benchmarks.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>BE</dt>
-                <dd>Backward Euler — first-order implicit time-integration method solved via Newton iteration in CAM-Chem.</dd>
+
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Atmospheric models &amp; chemistry software ecosystem</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Coupled climate–chemistry host stack</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>CESM2</dt>
+                        <dd>Community Earth System Model, Version 2 — coupled Earth-system model hosting CAM-Chem and MOZART-TS1.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>CAM-Chem</dt>
+                        <dd>Community Atmosphere Model with Chemistry — atmospheric chemistry configuration of CESM2.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>MOZART-TS1 / TS1</dt>
+                        <dd>Model for Ozone and Related Chemical Tracers, Troposphere–Stratosphere Version 1 — 209-species, 547-reaction benchmark mechanism.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Modular chemistry infrastructure</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>MUSICA</dt>
+                        <dd>Multi-Scale Infrastructure for Chemistry and Aerosols — NSF NCAR next-generation atmospheric chemistry framework.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>MICM</dt>
+                        <dd>Model Independent Chemistry Module — modular solver library within MUSICA.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>TurboMICM</dt>
+                        <dd>Optimized compiled ODE solver benchmark and code-generation framework targeting MICM.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Community kinetics code generator</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>KPP</dt>
+                        <dd>Kinetic PreProcessor — widely used source-code generator for atmospheric chemical kinetics solvers.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Host research institution</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>NSF NCAR</dt>
+                        <dd>U.S. National Science Foundation National Center for Atmospheric Research — host of CESM2, MUSICA, MICM, and upstream TurboMICM.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>BRO</dt>
-                <dd>Bromine oxide radical (BrO) — short-lived halogen species in MOZART-TS1.</dd>
+
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Chemical species in MOZART-TS1</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Odd-oxygen &amp; hydrogen-oxide photochemistry (shortest to longest lifetime)</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>O(<sup>1</sup>D)</dt>
+                        <dd>Electronically excited atomic oxygen — shortest chemical lifetime in TS1 (<span class="math">1.2 × 10<sup>−9</sup> s</span>).</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>OH</dt>
+                        <dd>Hydroxyl radical — primary daytime atmospheric oxidant (<span class="math">0.16 s</span> lifetime).</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>HO<sub>2</sub></dt>
+                        <dd>Hydroperoxyl radical — reactive hydrogen-oxide cycling radical (<span class="math">6 s</span> lifetime).</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>O<sub>3</sub></dt>
+                        <dd>Ozone — primary long-lived tropospheric and stratospheric oxidant; limited zero benchmark runs.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Reactive nitrogen oxidant &amp; thermal reservoir</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>NO<sub>3</sub></dt>
+                        <dd>Nitrate radical — key nighttime atmospheric oxidant (<span class="math">4 s</span> lifetime).</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>HO<sub>2</sub>NO<sub>2</sub></dt>
+                        <dd>Peroxynitric acid — thermally labile nitrogen–hydrogen oxide reservoir limiting select TS1 runs.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Reactive bromine cycle</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>BRO</dt>
+                        <dd>Bromine oxide radical (BrO) — short-lived reactive halogen radical in TS1.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>HOBr</dt>
+                        <dd>Hypobromous acid — photolyzable bromine reservoir species.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Isoprene oxidation chain (precursor through downstream products)</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>ISOP</dt>
+                        <dd>Isoprene (C<sub>5</sub>H<sub>8</sub>) — primary biogenic hydrocarbon precursor; set the worst per-species error in 96 of 132 TS1 runs.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>MVK</dt>
+                        <dd>Methyl vinyl ketone — major first-generation carbonyl oxidation product of isoprene.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>MACR</dt>
+                        <dd>Methacrolein — minor first-generation carbonyl oxidation product of isoprene.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>HYDRALD</dt>
+                        <dd>Hydroxy-aldehyde — lumped downstream isoprene oxidation product in TS1.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>CAM-Chem</dt>
-                <dd>Community Atmosphere Model with Chemistry — atmospheric chemistry configuration of CESM.</dd>
+
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Publication, archival &amp; licensing standards</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Preprint archive</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>ESS</dt>
+                        <dd>Earth and Space Science — domain of the ESS Open Archive preprint server.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Target peer-reviewed journal</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>JAMES</dt>
+                        <dd><em>Journal of Advances in Modeling Earth Systems</em> — American Geophysical Union journal for Earth-system modeling.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Persistent citation identifier</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>DOI</dt>
+                        <dd>Digital Object Identifier — persistent citation link for preprints and archived software releases.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Software license</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>GPLv3</dt>
+                        <dd>GNU General Public License, Version 3 — copyleft open-source software license governing <code>Fast-ODE-Atmospheric-Chem</code>.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
               </div>
-              <div class="glossary-entry">
-                <dt>CESM2</dt>
-                <dd>Community Earth System Model, Version 2 — coupled Earth-system model hosting MOZART-TS1.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>DAE</dt>
-                <dd>Differential-Algebraic Equation — constrained dynamical system of the form <code>M y' = f(y)</code> with singular mass matrix <code>M</code>.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>DOI</dt>
-                <dd>Digital Object Identifier — persistent citation link for preprints and archived software releases.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>ESS</dt>
-                <dd>Earth and Space Science — domain of the ESS Open Archive preprint server.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>GPLv3</dt>
-                <dd>GNU General Public License, Version 3 — copyleft open-source software license used by <code>Fast-ODE-Atmospheric-Chem</code>.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>H211b</dt>
-                <dd>Söderlind's second-order digital low-pass step-size control filter using previous step size and error history.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>HO₂ / HO₂NO₂ / HOBr</dt>
-                <dd>Hydroperoxyl radical, peroxynitric acid, and hypobromous acid — reactive atmospheric trace species in MOZART-TS1.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>HYDRALD</dt>
-                <dd>Hydroxy-aldehyde — lumped isoprene oxidation product in MOZART-TS1.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>ISOP</dt>
-                <dd>Isoprene (C₅H₈) — biogenic hydrocarbon that most frequently limits per-species accuracy across TS1 runs.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>JAMES</dt>
-                <dd><em>Journal of Advances in Modeling Earth Systems</em> — American Geophysical Union journal for Earth-system modeling.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>KPP</dt>
-                <dd>Kinetic PreProcessor — widely used code generator for atmospheric chemical kinetics solvers.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>LU</dt>
-                <dd>Lower–Upper triangular matrix factorization — sparse direct linear solver decomposition applied to <code>I/(hγ) − J</code>.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MACR / MVK</dt>
-                <dd>Methacrolein and methyl vinyl ketone — primary first-generation oxidation products of isoprene.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MICM</dt>
-                <dd>Model Independent Chemistry Module — NSF NCAR chemistry solver library within MUSICA.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>mol m⁻³</dt>
-                <dd>Moles per cubic meter — International System of Units (SI) molar concentration unit used in TS1.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MOZART-TS1 / TS1</dt>
-                <dd>Model for Ozone and Related Chemical Tracers, Troposphere–Stratosphere Version 1 — 209-species, 547-reaction benchmark mechanism.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>MUSICA</dt>
-                <dd>Multi-Scale Infrastructure for Chemistry and Aerosols — NSF NCAR atmospheric chemistry modeling framework.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>NO₃</dt>
-                <dd>Nitrate radical — key nighttime atmospheric oxidant in MOZART-TS1.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>NSF NCAR</dt>
-                <dd>U.S. National Science Foundation National Center for Atmospheric Research — host of MICM, MUSICA, and upstream TurboMICM.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>O(¹D) / O₃ / OH</dt>
-                <dd>Electronically excited atomic oxygen (shortest lifetime in TS1 at 1.2 ns), ozone, and the hydroxyl radical.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>ODE</dt>
-                <dd>Ordinary Differential Equation — differential equation system governing chemical species concentrations over time.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>RMS</dt>
-                <dd>Root-Mean-Square — quadratic mean used for pooled and per-species relative accuracy metrics and weighted step norms.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>RODAS3</dt>
-                <dd>Three-stage, third-order stiffly accurate Rosenbrock method included in <code>fastode</code> for constrained DAE systems.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>ROS3</dt>
-                <dd>Three-stage, third-order linearly implicit Rosenbrock method with embedded second-order error estimator.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>rtol</dt>
-                <dd>Relative tolerance — dimensionless fractional accuracy target in the weighted step-acceptance norm.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>SuperLU</dt>
-                <dd>Supernodal Lower–Upper factorization library — sparse direct linear solver used via SciPy in the Python reference benchmarks.</dd>
-              </div>
-              <div class="glossary-entry">
-                <dt>TurboMICM</dt>
-                <dd>Optimized compiled ODE solver benchmark and code-generation framework for MICM.</dd>
-              </div>
-            </dl>
+            </div>
           </section>
         </article>
       </div>
