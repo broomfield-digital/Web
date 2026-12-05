@@ -215,8 +215,86 @@ img {
 }
 
 .intro {
-  min-block-size: clamp(8.5rem, 15vw, 13.5rem);
-  padding-block: clamp(2.5rem, 4.2vw, 4rem) clamp(2rem, 3.5vw, 3rem);
+  padding-block: clamp(2rem, 3.6vw, 3.25rem) clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.news-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.news-mark {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.625rem;
+  background: var(--paper);
+}
+
+.news-mark img {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+
+.news-body {
+  display: grid;
+  gap: 0.45rem;
+  min-inline-size: 0;
+}
+
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.news-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+
+.news-summary {
+  margin: 0;
+  max-inline-size: 54rem;
+  color: #2c2b28;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.news-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  margin-block-start: 0.25rem;
+  font-size: 0.84375rem;
+  font-weight: 500;
+}
+
+.news-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-underline-offset: 0.2em;
+}
+
+.news-links a:hover, .news-links a:focus-visible {
+  color: var(--clay-deep);
 }
 
 .intro h1 {
@@ -1631,7 +1709,7 @@ img {
     min-inline-size: 2.75rem;
   }
 
-  .updates-grid, .footer-layout, .explore-grid, .spec-strip, .stat-grid, .feature-strip, .partner-card, .glossary-item {
+  .updates-grid, .footer-layout, .explore-grid, .spec-strip, .stat-grid, .feature-strip, .partner-card, .glossary-item, .news-banner {
     grid-template-columns: 1fr;
   }
 
@@ -1639,7 +1717,7 @@ img {
     gap: 0.125rem;
   }
 
-  .partner-logo {
+  .partner-logo, .news-mark {
     justify-self: start;
   }
 
