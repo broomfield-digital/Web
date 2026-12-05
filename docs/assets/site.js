@@ -32,3 +32,26 @@ document.addEventListener("keydown", (event) => {
   dropdown.open = false;
   dropdown.querySelector("summary").focus();
 });
+
+const introCopy = document.querySelector(".intro-copy");
+const introBrand = document.querySelector(".intro-brand");
+
+if (introCopy && introBrand) {
+  const syncIntroBrand = () => {
+    const copyHeight = Math.round(introCopy.getBoundingClientRect().height);
+    const parentWidth = Math.round(introCopy.parentElement.getBoundingClientRect().width);
+    const maxFraction = parentWidth <= 704 ? 0.26 : 0.34;
+    const size = Math.min(copyHeight, Math.round(parentWidth * maxFraction));
+    if (size > 0) {
+      introBrand.style.setProperty("--intro-brand-size", `${size}px`);
+    }
+  };
+
+  syncIntroBrand();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(syncIntroBrand).observe(introCopy);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncIntroBrand);
+  }
+}
