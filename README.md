@@ -18,6 +18,7 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch** and 
 
 - `docs/assets/wave.svg` is the Broomfield Digital LLC Wave mark, copied from `DavidFillmore/Media/logo/wave.svg`.
 - `docs/assets/antigravity-logo.svg` is the official full-color Google Antigravity icon SVG from [antigravity.google/press](https://antigravity.google/press), used in the Google AI Antigravity Science Support news announcement on `docs/index.html`.
+- `docs/assets/google-cloud-logo.svg` is the official four-color Google Cloud icon SVG, used in the Google Cloud Next '27 Las Vegas news announcement on `docs/index.html`.
 - `docs/assets/nasa-logo.svg` is the NASA insignia SVG, copied from `DavidFillmore/Media/graphics/logos/nasa/nasa_logo.svg`, used in the NASA CERES SARB and NASA Langley B777 application contexts.
 - `docs/assets/nasa-langley-b777.jpg` is the public-domain NASA photograph (`jsc2026e407305`, Credit: NASA / James Blair, August 11, 2026) of NASA's Boeing 777-200ER airborne science laboratory (`N577NA`) arriving at NASA Langley Research Center in its NASA livery.
 - `docs/assets/mpas-larc-mesh.svg` is a pure-vector illustrative spherical Voronoi mesh over Natural Earth 50m geography centered near Hampton, Virginia.

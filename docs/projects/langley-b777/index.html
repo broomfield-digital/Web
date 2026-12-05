@@ -7,7 +7,7 @@
     <title>Langley B777 Airborne Campaigns — Broomfield Digital LLC</title>
     <meta
       name="description"
-      content="Planned model simulations, harmonized aircraft observations, and Analysis-Ready, Cloud-Optimized (ARCO) datasets via Earthmover in support of NASA Langley airborne campaigns and the new Boeing 777 research aircraft."
+      content="Planned Analysis-Ready, Cloud-Optimized (ARCO) geospatial datasets via earthmover.io—combining harmonized aircraft data and paired model simulations (models TBD)—for NASA Langley airborne campaigns and the new Boeing 777."
     >
     <link rel="icon" type="image/svg+xml" href="../../assets/wave.svg">
     <link rel="stylesheet" href="../../assets/site.css">
@@ -91,19 +91,20 @@
 
             <h1>Langley B777<br>Airborne Campaigns</h1>
             <p class="article-expansion">
-              Model Simulations and Harmonized ARCO Flight Datasets for NASA Langley's New Boeing 777
+              Cloud-Optimized Geospatial (ARCO) Flight Datasets and Paired Model Simulations for
+              NASA Langley's New Boeing 777
             </p>
             <p class="article-lead">
-              Broomfield Digital LLC is preparing an open modeling and data-harmonization pipeline
-              in support of upcoming airborne science campaigns operated out of the National
-              Aeronautics and Space Administration (NASA)
+              Broomfield Digital LLC is designing a cloud-native geospatial data pipeline in support
+              of upcoming airborne campaigns operated out of the National Aeronautics and Space
+              Administration (NASA)
               <a href="https://www.nasa.gov/langley/" rel="noopener noreferrer">Langley Research Center (LaRC)</a>—centered
-              on NASA's new Boeing 777-200ER (B777) flying laboratory. As measurements from every
+              on NASA's new Boeing 777-200ER (B777) research aircraft. As measurements from every
               upcoming flight become publicly available, we will deliver harmonized aircraft
-              observations paired with global and regionally refined atmospheric simulations as
-              Analysis-Ready, Cloud-Optimized (ARCO) datasets via
-              <a href="https://www.earthmover.io/" rel="noopener noreferrer">Earthmover</a>, built
-              to the practices of the
+              observations alongside paired atmospheric model simulations (specific models to be
+              determined [TBD]) as Analysis-Ready, Cloud-Optimized (ARCO) datasets via
+              <a href="https://www.earthmover.io/" rel="noopener noreferrer">earthmover.io</a>,
+              engineered to the open practices of the
               <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Optimized Geospatial Formats Guide</a>.
             </p>
             <a class="context-badge" href="#b777-platform">
@@ -139,8 +140,8 @@
         <div class="spec-cell">
           <span class="spec-label">Project status</span>
           <span class="spec-value">
-            <strong>Future / Planned</strong> — ingestion, modeling, and ARCO publishing tooling in
-            preparation ahead of 2027 flights
+            <strong>Future / Planned</strong> — cloud-optimized data schemas, ingestion, and
+            publishing pipelines in preparation ahead of 2027 flights
           </span>
         </div>
         <div class="spec-cell">
@@ -155,14 +156,14 @@
         <div class="spec-cell">
           <span class="spec-label">Planned outputs</span>
           <span class="spec-value">
-            Harmonized flight-track observations &amp; paired atmospheric model simulations for
-            every publicly released flight
+            Harmonized ARCO aircraft datasets &amp; paired atmospheric model simulations (models
+            TBD per campaign) for all upcoming flights
           </span>
         </div>
         <div class="spec-cell">
-          <span class="spec-label">Distribution &amp; formats</span>
+          <span class="spec-label">Cloud distribution &amp; guide</span>
           <span class="spec-value">
-            <a href="https://www.earthmover.io/" rel="noopener noreferrer">Earthmover</a>
+            <a href="https://www.earthmover.io/" rel="noopener noreferrer">earthmover.io</a>
             (<a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a> /
             <a href="https://zarr.dev/" rel="noopener noreferrer">Zarr</a>), GeoParquet &amp; STAC
             per <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">guide.cloudnativegeo.org</a>
@@ -176,8 +177,8 @@
           <ol class="toc-list">
             <li><a href="#overview">Overview &amp; mission scope</a></li>
             <li><a href="#b777-platform">NASA Langley B777 platform</a></li>
-            <li><a href="#modeling">Simulations &amp; harmonization</a></li>
-            <li><a href="#arco-data">ARCO &amp; Earthmover publishing</a></li>
+            <li><a href="#arco-data">Cloud-optimized geospatial &amp; ARCO</a></li>
+            <li><a href="#harmonization">Harmonization &amp; model pairing</a></li>
             <li><a href="#milestones">Milestones &amp; open scope</a></li>
             <li><a href="#references">References &amp; standards</a></li>
             <li><a href="#acronyms">Acronyms &amp; definitions</a></li>
@@ -188,55 +189,36 @@
           <section class="article-section" id="overview">
             <h2>Overview &amp; mission scope</h2>
             <p>
-              Airborne field campaigns deliver the vertically resolved in-situ chemistry, aerosol
-              microphysics, cloud, thermodynamics, and remote-sensing measurements that satellites
-              cannot observe directly. Yet turning raw campaign archives into model–observation
-              evaluations still imposes a steep engineering tax: each instrument team delivers
-              separate files on distinct sampling cadences, flags, and coordinate conventions, while
-              global and regional atmospheric simulations live in multi-terabyte archival grids that
-              are awkward to sample along four-dimensional aircraft trajectories.
+              Modern airborne Earth-science campaigns generate rich, multi-instrument observations
+              spanning in-situ gas and aerosol chemistry, cloud microphysics, thermodynamics,
+              downward- and upward-looking lidars, and imaging spectrometers. Yet traditional file
+              distribution—thousands of per-flight, per-instrument archival files paired with
+              monolithic atmospheric simulation outputs—forces scientists to download terabytes of
+              raw data before writing a single analysis query.
             </p>
             <p>
-              This upcoming Broomfield Digital LLC project is designed to remove that friction for
-              future airborne campaigns operated from
+              This planned Broomfield Digital LLC initiative tackles that data bottleneck for
+              upcoming airborne campaigns based at
               <a href="https://www.nasa.gov/langley/" rel="noopener noreferrer">NASA Langley Research Center (LaRC)</a>,
-              with primary focus on NASA's newly modified Boeing 777-200ER (<strong>B777</strong>)
-              airborne science laboratory. As measurements from each deployment become publicly
-              available, Broomfield Digital LLC will provide:
+              in particular NASA's new Boeing 777-200ER (<strong>B777</strong>) research aircraft.
+              As data from each upcoming flight becomes publicly available, we will package both
+              harmonized aircraft measurements and paired atmospheric model simulations (specific
+              model configurations TBD) into open,
+              <strong>Analysis-Ready, Cloud-Optimized (ARCO)</strong> geospatial datasets shared
+              through <a href="https://www.earthmover.io/" rel="noopener noreferrer">earthmover.io</a>
+              and structured according to the
+              <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Optimized Geospatial Formats Guide</a>.
             </p>
-            <ul>
-              <li>
-                <strong>Harmonized multi-instrument aircraft datasets</strong> across all upcoming
-                B777 flights, aligning timestamps on Coordinated Universal Time (UTC), aircraft
-                navigation, quality flags, missing-value semantics, and instrument uncertainties into
-                a consistent analysis-ready schema.
-              </li>
-              <li>
-                <strong>Paired atmospheric model simulations</strong> generated for each campaign
-                operating period and sampled directly along every flight track and vertical curtain,
-                enabling immediate point-by-point and column-integrated model evaluation.
-              </li>
-              <li>
-                <strong>Open ARCO cloud distribution</strong> published through
-                <a href="https://www.earthmover.io/" rel="noopener noreferrer">Earthmover</a> using
-                versioned <a href="https://zarr.dev/" rel="noopener noreferrer">Zarr</a> /
-                <a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a> array stores,
-                GeoParquet flight-track tables, and
-                <a href="https://stacspec.org/" rel="noopener noreferrer">SpatioTemporal Asset Catalogs (STAC)</a>
-                metadata conforming to the
-                <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Optimized Geospatial Formats Guide</a>.
-              </li>
-            </ul>
 
             <div class="callout">
               <p class="callout-title">Future project status &amp; open-data release policy</p>
               <p>
-                This is a planned future initiative tracking NASA Langley's upcoming B777 science
-                operations, whose inaugural deployment is slated for January 2027. Broomfield
-                Digital LLC will ingest and publish harmonized aircraft products strictly as official
-                campaign datasets become publicly released through NASA archives—preserving complete
-                original Principal Investigator (PI) attribution, Digital Object Identifiers (DOIs),
-                and data-revision lineage in every published cloud store.
+                This is a planned future project preparing for NASA Langley's upcoming B777
+                deployments, starting with its inaugural science campaign slated for January 2027.
+                Broomfield Digital LLC will ingest and publish harmonized ARCO datasets strictly as
+                official NASA campaign files become publicly released—retaining full original
+                Principal Investigator (PI) attribution, Digital Object Identifiers (DOIs), and
+                exact upstream revision history in every cloud store.
               </p>
             </div>
           </section>
@@ -272,20 +254,18 @@
             </div>
 
             <p>
-              Acquired in 2022 to succeed NASA's retired Douglas DC-8—an Earth-science workhorse
-              that flew for nearly four decades—the Boeing 777-200ER (registration
-              <strong>N577NA</strong>) is managed out of NASA Langley Research Center in Hampton,
-              Virginia, under NASA's Airborne Science Program within the Earth Science Division.
-              Between January 2025 and April 2026, the aircraft underwent major structural
-              conversion from a wide-body airliner into a dedicated flying science laboratory, adding
-              enlarged optical cabin windows, open bottom-fuselage (nadir) portals for remote-sensing
-              instruments such as lidars and infrared imaging spectrometers, dedicated operator
-              workstations, and upgraded electrical power and data distribution. Following its return
-              to Langley in April 2026 and completion of its NASA livery in August 2026, the
-              aircraft is preparing for its inaugural science deployment in January 2027: the
+              Acquired in 2022 to replace NASA's retired Douglas DC-8 after nearly four decades of
+              global atmospheric missions, the Boeing 777-200ER (tail number
+              <strong>N577NA</strong>) is based at NASA Langley Research Center in Hampton,
+              Virginia. Between January 2025 and April 2026, the aircraft underwent major structural
+              conversion into a flying laboratory—adding enlarged cabin windows, open bottom-fuselage
+              (nadir) portals for remote-sensing instruments such as lidars and infrared imaging
+              spectrometers, dedicated onboard workstations, and expanded power and wiring. After
+              returning to Langley in April 2026 and receiving its NASA livery in August 2026, the
+              B777 is preparing for its inaugural January 2027 science deployment, the
               <strong>North American Upstream Feature-Resolving and Tropopause Uncertainty
-              Reconnaissance Experiment (NURTURE)</strong>, investigating high-impact winter weather
-              across North America, Europe, Greenland, and the Arctic and North Atlantic Oceans.
+              Reconnaissance Experiment (NURTURE)</strong>, followed by upcoming Langley-led Earth
+              science, atmospheric composition, and satellite validation campaigns.
             </p>
 
             <div class="stat-grid" aria-label="NASA Boeing 777 published capabilities">
@@ -317,8 +297,8 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Aircraft &amp; registration</td>
-                    <td>Boeing 777-200ER (tail number N577NA), managed at NASA LaRC, Hampton, Virginia</td>
+                    <td>Aircraft &amp; home center</td>
+                    <td>Boeing 777-200ER (N577NA), operated out of NASA LaRC in Hampton, Virginia</td>
                   </tr>
                   <tr>
                     <td>Range &amp; ceiling</td>
@@ -330,39 +310,93 @@
                   </tr>
                   <tr>
                     <td>Science modifications</td>
-                    <td>Enlarged cabin windows, open nadir fuselage portals for lidars and spectrometers, research workstations, and expanded power/wiring</td>
+                    <td>Enlarged optical cabin windows, open nadir fuselage portals for lidars and spectrometers, research workstations, and upgraded power/wiring</td>
                   </tr>
                   <tr>
-                    <td>Inaugural &amp; future missions</td>
-                    <td>Inaugural winter-weather mission (NURTURE, January 2027), followed by upcoming Langley-based atmospheric composition, cloud, aerosol, and satellite calibration/validation campaigns</td>
+                    <td>Inaugural &amp; future flights</td>
+                    <td>NURTURE winter-weather deployment (January 2027), followed by upcoming Langley-based airborne Earth-science campaigns</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section class="article-section" id="modeling">
-            <h2>Model simulations &amp; flight harmonization</h2>
+          <section class="article-section" id="arco-data">
+            <h2>Cloud-optimized geospatial data &amp; ARCO architecture</h2>
             <p>
-              For every publicly released B777 deployment—and companion Langley-based airborne
-              campaigns—the pipeline pairs reproducible atmospheric simulations with harmonized
-              in-situ and remote-sensing flight measurements under a single versioned provenance
-              chain.
+              The core engineering contribution of this project is transforming heterogeneous
+              airborne campaign files and paired atmospheric model output into
+              <strong>cloud-optimized geospatial datasets</strong> that researchers can stream,
+              subset, and analyze directly over cloud object storage—without bulk file downloads.
+              Our format selection, chunking layout, and catalog design follow the community best
+              practices documented in the
+              <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Optimized Geospatial Formats Guide</a>
+              (<a href="https://guide.cloudnativegeo.org/decision-framework/index.html" rel="noopener noreferrer">Format Selection Decision Framework</a>):
             </p>
+            <ul>
+              <li>
+                <strong>Low-latency range reads over cloud object storage.</strong>
+                Rather than bundling entire flights or global model time steps inside monolithic
+                binary archives, data arrays and tables are partitioned into cloud-friendly chunks
+                with externalized, self-describing metadata so clients fetch only the exact spatial
+                region, altitude range, flight leg, or variable needed.
+              </li>
+              <li>
+                <strong>High-concurrency parallel compute.</strong>
+                Object storage combined with aligned chunk boundaries enables dozens to hundreds of
+                parallel worker threads to read independent slices simultaneously in Python, R, or
+                distributed cloud workflows.
+              </li>
+              <li>
+                <strong>Transactional, versioned ARCO stores on earthmover.io.</strong>
+                Multidimensional gridded simulations and two-dimensional remote-sensing curtains
+                will be published via
+                <a href="https://www.earthmover.io/" rel="noopener noreferrer">earthmover.io</a>
+                using <a href="https://zarr.dev/" rel="noopener noreferrer">Zarr</a> managed by the
+                open-source <a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a>
+                storage engine. Icechunk adds Atomicity, Consistency, Isolation, and Durability
+                (ACID) transactions and Git-like branching, tagging, and time-travel—so as campaign
+                teams update preliminary flight merges through final quality-assured revisions,
+                every published snapshot remains immutable and reproducibly citable.
+              </li>
+              <li>
+                <strong>Zero-copy virtualization where legacy cloud archives already exist.</strong>
+                Following the Guide's
+                <a href="https://guide.cloudnativegeo.org/zarr/virtual-zarr.html" rel="noopener noreferrer">Virtual Zarr</a>
+                recommendations, archival Network Common Data Form Version 4 (NetCDF4) and
+                Hierarchical Data Format Version 5 (HDF5) files already hosted in cloud object
+                storage can be exposed as cloud-optimized Zarr/Icechunk views through virtual chunk
+                references without duplicating raw bytes.
+              </li>
+              <li>
+                <strong>Interoperable vector tracks, rasters, and STAC discovery.</strong>
+                Flight trajectories and harmonized point observations are encoded in
+                <a href="https://guide.cloudnativegeo.org/geoparquet/index.html" rel="noopener noreferrer">GeoParquet</a>
+                for columnar compression and fast spatial/temporal predicate pushdown; 2D gridded
+                quicklooks or swath maps use
+                <a href="https://guide.cloudnativegeo.org/cloud-optimized-geotiffs/intro.html" rel="noopener noreferrer">Cloud-Optimized GeoTIFF (COG)</a>
+                where appropriate; and
+                <a href="https://stacspec.org/" rel="noopener noreferrer">SpatioTemporal Asset Catalogs (STAC)</a>
+                index every campaign, flight, bounding box, Coordinated Universal Time (UTC) window,
+                and cloud asset following the Guide's
+                <a href="https://guide.cloudnativegeo.org/cookbooks/zarr-stac-report/index.html" rel="noopener noreferrer">Zarr + STAC Cookbook</a>.
+              </li>
+            </ul>
 
             <figure class="diagram-figure">
               <svg
-                viewBox="0 0 920 330"
+                viewBox="0 0 920 336"
                 role="img"
                 aria-labelledby="b777-arch-title b777-arch-desc"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <title id="b777-arch-title">Planned Langley B777 airborne harmonization, simulation, and ARCO publishing architecture</title>
+                <title id="b777-arch-title">Planned Langley B777 cloud-optimized geospatial and ARCO data architecture</title>
                 <desc id="b777-arch-desc">
-                  Workflow diagram connecting publicly released NASA Langley B777 campaign files and
-                  atmospheric model runs through harmonization and flight-track curtain extraction
-                  into Analysis-Ready, Cloud-Optimized Zarr/Icechunk, GeoParquet, and STAC stores
-                  published via Earthmover for direct cloud-native scientific analysis.
+                  Architecture diagram showing publicly released NASA Langley B777 flight archives
+                  and campaign-specific atmospheric simulations (models TBD) flowing through
+                  harmonization and cloud optimization into Analysis-Ready, Cloud-Optimized Zarr and
+                  Icechunk stores on earthmover.io, GeoParquet flight trajectories, Cloud-Optimized
+                  GeoTIFF quicklooks, and STAC catalogs aligned with guide.cloudnativegeo.org.
                 </desc>
                 <defs>
                   <marker
@@ -389,196 +423,177 @@
                   </marker>
                 </defs>
 
-                <!-- Left inputs: Public B777 Observations & Paired Model Runs -->
-                <rect x="12" y="20" width="236" height="122" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <!-- Left inputs: Public B777 Observations & Model Runs (TBD) -->
+                <rect x="12" y="20" width="228" height="126" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
                 <text x="26" y="42" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">PUBLIC CAMPAIGN ARCHIVES</text>
-                <text x="26" y="64" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">NASA Langley B777 Data</text>
-                <text x="26" y="85" fill="#57554e" font-family="Inter, sans-serif" font-size="11">LaRC Airborne Data / ASDC releases</text>
-                <text x="26" y="102" fill="#57554e" font-family="Inter, sans-serif" font-size="11">ICARTT merges, lidar &amp; spectrometer files</text>
-                <text x="26" y="119" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Revision tracking (R0 → R1 → R2) &amp; DOIs</text>
+                <text x="26" y="64" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15">NASA Langley B777 Data</text>
+                <text x="26" y="85" fill="#57554e" font-family="Inter, sans-serif" font-size="11">LaRC Airborne Data / ASDC</text>
+                <text x="26" y="102" fill="#57554e" font-family="Inter, sans-serif" font-size="11">ICARTT merges, NetCDF4 &amp; HDF5</text>
+                <text x="26" y="119" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Revision history &amp; upstream DOIs</text>
 
-                <rect x="12" y="182" width="236" height="122" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
-                <text x="26" y="204" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">COUPLED MODEL SIMULATIONS</text>
-                <text x="26" y="226" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">MPAS-A / GOCART-2G</text>
-                <text x="26" y="247" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Global &amp; regionally refined Voronoi meshes</text>
-                <text x="26" y="264" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Dynamics, clouds, chemistry &amp; aerosols</text>
-                <text x="26" y="281" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Flight-date runs aligned to UTC windows</text>
+                <rect x="12" y="186" width="228" height="126" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <text x="26" y="208" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">MODEL SIMULATIONS (TBD)</text>
+                <text x="26" y="230" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15">Paired Model Output</text>
+                <text x="26" y="251" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Specific models TBD per campaign</text>
+                <text x="26" y="268" fill="#57554e" font-family="Inter, sans-serif" font-size="11">4D atmospheric grids &amp; curtains</text>
+                <text x="26" y="285" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Sampled along flight UTC tracks</text>
 
-                <!-- Arrows into Center Harmonization & Pairing -->
-                <line x1="248" y1="81" x2="294" y2="128" stroke="#57554e" stroke-width="1.5" marker-end="url(#b777-arrow-ink)" />
-                <line x1="248" y1="243" x2="294" y2="196" stroke="#57554e" stroke-width="1.5" marker-end="url(#b777-arrow-ink)" />
+                <!-- Arrows into Center Harmonization & Cloud Optimization -->
+                <line x1="240" y1="83" x2="284" y2="132" stroke="#57554e" stroke-width="1.5" marker-end="url(#b777-arrow-ink)" />
+                <line x1="240" y1="249" x2="284" y2="200" stroke="#57554e" stroke-width="1.5" marker-end="url(#b777-arrow-ink)" />
 
-                <!-- Center: Harmonization & Flight-Track Pairing -->
-                <rect x="298" y="64" width="248" height="196" rx="8" fill="#e8ddd0" stroke="#c8b8a4" />
-                <text x="314" y="88" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">BROOMFIELD DIGITAL LLC PIPELINE</text>
-                <text x="314" y="112" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="16">Harmonization &amp; Pairing</text>
-                <text x="314" y="136" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• Common schema, UTC axis &amp; flags</text>
-                <text x="314" y="155" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• Explicit uncertainties &amp; PI attribution</text>
-                <text x="314" y="174" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• 4D flight-track &amp; vertical curtain sampling</text>
-                <text x="314" y="193" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• DAVINCI / MONET evaluation diagnostics</text>
-                <text x="314" y="212" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• SHA-256 provenance manifests</text>
-                <text x="314" y="236" fill="#57554e" font-family="Inter, sans-serif" font-size="10.5">Aligned to guide.cloudnativegeo.org</text>
+                <!-- Center: Harmonization & Cloud Packaging -->
+                <rect x="288" y="64" width="246" height="204" rx="8" fill="#e8ddd0" stroke="#c8b8a4" />
+                <text x="304" y="88" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">HARMONIZATION &amp; PACKAGING</text>
+                <text x="304" y="112" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">Cloud-Native Pipeline</text>
+                <text x="304" y="136" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• Unified UTC axis, units &amp; flags</text>
+                <text x="304" y="155" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• Uncertainties &amp; PI attribution</text>
+                <text x="304" y="174" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• Aligned cloud chunking &amp; codecs</text>
+                <text x="304" y="193" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• Virtual Zarr chunk indexing</text>
+                <text x="304" y="212" fill="#2c2b28" font-family="Inter, sans-serif" font-size="11">• SHA-256 provenance manifests</text>
+                <text x="304" y="242" fill="#57554e" font-family="Inter, sans-serif" font-size="10.5">guide.cloudnativegeo.org practices</text>
 
-                <!-- Arrow to Right ARCO & Earthmover -->
-                <line x1="546" y1="162" x2="588" y2="162" stroke="#b85d3f" stroke-width="1.5" marker-end="url(#b777-arrow-clay)" />
+                <!-- Arrow to Right ARCO Stack -->
+                <line x1="534" y1="166" x2="574" y2="166" stroke="#b85d3f" stroke-width="1.5" marker-end="url(#b777-arrow-clay)" />
 
-                <!-- Right: ARCO & Earthmover Distribution -->
-                <rect x="592" y="20" width="316" height="130" rx="8" fill="#faf9f5" stroke="#141413" stroke-width="1.25" />
-                <text x="608" y="42" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">ARCO CLOUD DISTRIBUTION</text>
-                <text x="608" y="64" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">Earthmover · Icechunk &amp; Zarr</text>
-                <text x="608" y="85" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Chunked 4D model grids &amp; lidar/curtain arrays</text>
-                <text x="608" y="102" fill="#57554e" font-family="Inter, sans-serif" font-size="11">ACID transactions, Git-like snapshots &amp; tags</text>
-                <text x="608" y="119" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Virtual Zarr pointers for legacy NetCDF4 / HDF5</text>
-                <text x="608" y="136" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Zero bulk downloads · Direct parallel streaming</text>
+                <!-- Right Top: earthmover.io Icechunk & Zarr -->
+                <rect x="578" y="20" width="330" height="134" rx="8" fill="#faf9f5" stroke="#141413" stroke-width="1.25" />
+                <text x="594" y="42" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">ARCO ARRAY STORES · EARTHMOVER.IO</text>
+                <text x="594" y="64" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">Zarr &amp; Icechunk Repositories</text>
+                <text x="594" y="85" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Chunked N-D model grids &amp; vertical curtains</text>
+                <text x="594" y="102" fill="#57554e" font-family="Inter, sans-serif" font-size="11">ACID transactions, snapshots, branches &amp; tags</text>
+                <text x="594" y="119" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Virtual Zarr views over legacy NetCDF4 / HDF5</text>
+                <text x="594" y="136" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Direct parallel cloud streaming · zero bulk pulls</text>
 
-                <rect x="592" y="174" width="316" height="130" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
-                <text x="608" y="196" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">FLIGHT TRACKS &amp; DISCOVERY</text>
-                <text x="608" y="218" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">GeoParquet &amp; STAC Catalog</text>
-                <text x="608" y="239" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Columnar 1 Hz aircraft tracks &amp; paired outputs</text>
-                <text x="608" y="256" fill="#57554e" font-family="Inter, sans-serif" font-size="11">STAC collections indexing flights &amp; model runs</text>
-                <text x="608" y="273" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Fast spatial/temporal filtering in Python &amp; R</text>
-                <text x="608" y="290" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Ready for scientific analysis &amp; AI / ML workflows</text>
+                <!-- Right Bottom: GeoParquet, COG & STAC -->
+                <rect x="578" y="178" width="330" height="134" rx="8" fill="#faf9f5" stroke="#ddd9ce" />
+                <text x="594" y="200" fill="#b85d3f" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">VECTORS, RASTERS &amp; DISCOVERY</text>
+                <text x="594" y="222" fill="#141413" font-family="Source Serif 4, Georgia, serif" font-size="15.5">GeoParquet, COG &amp; STAC Catalog</text>
+                <text x="594" y="243" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Columnar flight trajectories &amp; point observations</text>
+                <text x="594" y="260" fill="#57554e" font-family="Inter, sans-serif" font-size="11">COG 2D swath &amp; gridded quicklook layers</text>
+                <text x="594" y="277" fill="#57554e" font-family="Inter, sans-serif" font-size="11">STAC collections indexing flights &amp; model assets</text>
+                <text x="594" y="294" fill="#57554e" font-family="Inter, sans-serif" font-size="11">Ready for Python, R, cloud compute &amp; AI / ML</text>
               </svg>
               <figcaption>
-                <strong>Figure 1.</strong> Planned end-to-end architecture pairing NASA Langley B777
-                flight archives with variable-resolution atmospheric simulations and publishing
-                versioned ARCO datasets via Earthmover and STAC.
+                <strong>Figure 1.</strong> Planned cloud-optimized geospatial architecture converting
+                NASA Langley B777 campaign files and paired atmospheric simulations (models TBD)
+                into ARCO Zarr/Icechunk, GeoParquet, COG, and STAC datasets published via
+                earthmover.io.
               </figcaption>
             </figure>
-
-            <h3>1. Harmonized aircraft observations across every flight</h3>
-            <p>
-              NASA airborne field archives—distributed primarily through the
-              <a href="https://www-air.larc.nasa.gov/" rel="noopener noreferrer">NASA Langley Airborne Science Data for Atmospheric Composition</a>
-              portal and the Atmospheric Science Data Center (ASDC)—commonly ship as
-              International Consortium for Atmospheric Research on Transport and Transformation
-              (ICARTT) text merges alongside instrument-specific Network Common Data Form Version 4
-              (NetCDF4) and Hierarchical Data Format Version 5 (HDF5) remote-sensing curtains.
-              Our harmonization layer standardizes variable naming, physical coordinates, quality
-              flags, detection-limit handling, and reported measurement uncertainties across every
-              flight, recording cryptographic Secure Hash Algorithm 256-bit (SHA-256) checksums of
-              every upstream file so any downstream analysis remains traceable back to the exact
-              archived revision.
-            </p>
-
-            <h3>2. Paired global and variable-resolution model simulations</h3>
-            <p>
-              To support process analysis, flight-to-flight regime comparison, and satellite
-              validation, Broomfield Digital LLC will run paired simulations using the
-              Model for Prediction Across Scales–Atmosphere (MPAS-A) and our coupled
-              <a href="https://github.com/broomfield-digital/MPAS-GOCART2G" rel="noopener noreferrer">MPAS-GOCART2G</a>
-              fork (pairing MPAS-A with the Goddard Chemistry Aerosol Radiation and Transport, Second
-              Generation [GOCART-2G] bulk aerosol module), building directly on the variable-resolution
-              Voronoi-mesh capability demonstrated in
-              <a href="../mpas-larc/index.html">MPAS-LARC</a>. By refining mesh resolution smoothly
-              over each campaign's operating theatre while retaining global boundary consistency,
-              we can extract both point-matched state variables along aircraft flight paths and
-              full vertical curtains aligned with nadir/zenith lidar and spectrometer tracks—evaluated
-              using Data Analysis and Visual Intelligence for Climate/Chemistry (DAVINCI) and the
-              Model and Observation Evaluation Toolkit (MONET).
-            </p>
-          </section>
-
-          <section class="article-section" id="arco-data">
-            <h2>ARCO architecture &amp; Earthmover publishing</h2>
-            <p>
-              Following the design principles of the
-              <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Optimized Geospatial Formats Guide</a>,
-              every dataset produced by this project will be packaged as
-              <strong>Analysis-Ready, Cloud-Optimized (ARCO)</strong> data rather than static archive
-              tarballs. Cloud-native chunking and externalized metadata enable four properties
-              essential for multi-institution airborne science teams: low-latency partial reads over
-              object storage, high-concurrency parallel access, server-side spatial and temporal
-              subsetting without downloading entire flights or model grids, and compact compressed
-              storage.
-            </p>
-            <p>
-              We will distribute our multidimensional model grids, paired vertical curtains, and
-              versioned campaign snapshots through
-              <a href="https://www.earthmover.io/" rel="noopener noreferrer">Earthmover</a>, built
-              around the open-source
-              <a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a> transactional
-              storage engine for <a href="https://zarr.dev/" rel="noopener noreferrer">Zarr</a>.
-              Unlike bare object-store Zarr directories, Icechunk provides Atomicity, Consistency,
-              Isolation, and Durability (ACID) transactions and Git-like branching, tagging, and
-              time-travel—so when a campaign science team releases updated instrument merges (for
-              example, revising preliminary field data to final quality-assured revisions), each
-              update becomes a clean, immutable snapshot without breaking citations to earlier tags.
-              Where large archival NetCDF4 or HDF5 remote-sensing curtains already reside in cloud
-              object storage, we follow the Guide's
-              <a href="https://guide.cloudnativegeo.org/zarr/virtual-zarr.html" rel="noopener noreferrer">Virtual Zarr</a>
-              pattern to expose cloud-optimized array views without redundant byte duplication.
-            </p>
 
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th scope="col">Airborne campaign data product</th>
-                    <th scope="col">ARCO format &amp; standard</th>
-                    <th scope="col">Why this format fits (per Cloud-Native Geospatial Guide)</th>
+                    <th scope="col">Campaign data type</th>
+                    <th scope="col">Cloud-optimized ARCO format</th>
+                    <th scope="col">Cloud access pattern (per guide.cloudnativegeo.org)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>4D atmospheric simulations &amp; paired vertical curtains</td>
+                    <td>Multidimensional atmospheric simulations &amp; remote-sensing curtains</td>
                     <td>
                       <a href="https://guide.cloudnativegeo.org/zarr/intro.html" rel="noopener noreferrer">Zarr</a>
-                      on <a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a> (Earthmover)
+                      on <a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a>
+                      (<a href="https://www.earthmover.io/" rel="noopener noreferrer">earthmover.io</a>)
                     </td>
-                    <td>Chunked N-dimensional arrays with ACID versioned commits, parallel cloud streaming in Xarray, and Virtual Zarr support for NetCDF4/HDF5 inputs.</td>
+                    <td>Chunked, compressed N-dimensional arrays with ACID versioned commits, Git-like snapshots for campaign revisions, and lazy parallel streaming in Xarray.</td>
                   </tr>
                   <tr>
-                    <td>Harmonized flight-track time series &amp; matched point pairs</td>
+                    <td>Cloud-hosted archival NetCDF4 / HDF5 swath &amp; lidar curtains</td>
+                    <td>
+                      <a href="https://guide.cloudnativegeo.org/zarr/virtual-zarr.html" rel="noopener noreferrer">Virtual Zarr</a>
+                      / Icechunk virtual chunks
+                    </td>
+                    <td>Exposes existing archival byte ranges as cloud-optimized Zarr arrays without duplicating multi-terabyte files.</td>
+                  </tr>
+                  <tr>
+                    <td>Harmonized aircraft trajectories, 1 Hz merges &amp; model–flight pairs</td>
                     <td>
                       <a href="https://guide.cloudnativegeo.org/geoparquet/index.html" rel="noopener noreferrer">GeoParquet</a>
                     </td>
-                    <td>Columnar compression, fast filtering by flight, altitude, time, or species, and native geospatial trajectory geometry readable by standard Parquet tools.</td>
+                    <td>Columnar compression, fast filtering by flight, altitude, UTC window, or variable, and native geospatial trajectory geometry readable by standard Parquet engines.</td>
                   </tr>
                   <tr>
-                    <td>Campaign, flight &amp; simulation discovery metadata</td>
+                    <td>2D gridded campaign quicklooks &amp; horizontal cross-sections</td>
+                    <td>
+                      <a href="https://guide.cloudnativegeo.org/cloud-optimized-geotiffs/intro.html" rel="noopener noreferrer">COG</a>
+                    </td>
+                    <td>Internal tiling and multiscale overviews allowing interactive web mapping and partial range reads of horizontal spatial fields.</td>
+                  </tr>
+                  <tr>
+                    <td>Campaign, flight &amp; simulation metadata discovery</td>
                     <td>
                       <a href="https://guide.cloudnativegeo.org/cookbooks/zarr-stac-report/index.html" rel="noopener noreferrer">STAC</a>
                     </td>
-                    <td>Standardized catalog indexing campaigns, individual flights, bounding boxes, UTC windows, PI citations, and direct links to Zarr/Icechunk and GeoParquet assets.</td>
+                    <td>Standardized catalog indexing campaigns, individual flights, bounding boxes, UTC windows, PI DOIs, and asset pointers to Zarr/Icechunk, GeoParquet, and COG layers.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
+          <section class="article-section" id="harmonization">
+            <h2>Flight harmonization &amp; paired simulations</h2>
+            <h3>1. Consistent multi-instrument aircraft harmonization</h3>
+            <p>
+              NASA airborne field data—distributed through the
+              <a href="https://www-air.larc.nasa.gov/" rel="noopener noreferrer">NASA Langley Airborne Science Data for Atmospheric Composition</a>
+              portal and the Atmospheric Science Data Center (ASDC)—commonly arrives as
+              International Consortium for Atmospheric Research on Transport and Transformation
+              (ICARTT) text merges alongside instrument-specific NetCDF4 and HDF5 files. Our
+              harmonization layer aligns variable metadata, UTC timestamps, aircraft navigation,
+              quality flags, detection limits, and measurement uncertainties across every upcoming
+              B777 flight, recording Secure Hash Algorithm 256-bit (SHA-256) checksums for every
+              upstream file so derived ARCO stores remain fully auditable.
+            </p>
+
+            <h3>2. Paired atmospheric model simulations (models TBD)</h3>
+            <p>
+              Alongside harmonized aircraft observations, Broomfield Digital LLC will generate
+              paired atmospheric simulations for each campaign operating window and sample them
+              along aircraft trajectories and vertical curtains. The specific atmospheric model
+              architectures, resolutions, and physics suites are intentionally
+              <strong>to be determined (TBD)</strong> and will be selected to match each upcoming
+              deployment's scientific objectives once mission plans and instrument payloads are
+              finalized—while sharing the same cloud-optimized Zarr/Icechunk, GeoParquet, and STAC
+              output schema across campaigns.
+            </p>
+          </section>
+
           <section class="article-section" id="milestones">
             <h2>Readiness milestones &amp; open scope</h2>
             <p>
-              Because NASA's B777 is transitioning from aircraft modification and livery completion
-              toward its inaugural 2027 deployments, this project is structured around concrete
-              pre-deployment engineering milestones and transparent external dependencies:
+              Ahead of the B777's inaugural 2027 deployments, work focuses on cloud-native data
+              infrastructure readiness while remaining transparent about upstream dependencies:
             </p>
             <ul>
               <li>
-                <strong>Pre-flight schema &amp; synthetic rehearsal (2026–2027).</strong>
-                Finalize the harmonized flight-track GeoParquet schema, Icechunk curtain chunking
-                strategy, and STAC collection templates—rehearsed against archived NASA Langley
-                airborne campaigns before the first B777 science data arrives.
+                <strong>Cloud-optimized schema &amp; chunking benchmarks (2026–2027).</strong>
+                Finalize GeoParquet flight-track schemas, Zarr/Icechunk chunk sizes and compression
+                codecs, and STAC collection templates—tested against archived NASA Langley airborne
+                campaigns before the first B777 flights release data.
               </li>
               <li>
                 <strong>Upstream release cadence &amp; embargo compliance.</strong>
-                Campaign data publication depends on official NASA and instrument-team release
+                Public dataset availability follows official NASA and instrument-team release
                 schedules; Broomfield Digital LLC will ingest and redistribute only publicly
-                released datasets and will track each upstream revision as a distinct Icechunk tag.
+                released flights and tag each upstream revision cleanly in Icechunk on
+                earthmover.io.
               </li>
               <li>
-                <strong>Theatre-specific mesh design.</strong>
-                Variable-resolution Voronoi grids and physics configurations will be tailored to each
-                deployment's scientific goals—ranging from high-latitude winter cyclones during
-                NURTURE to continental and coastal aerosol, cloud, and trace-gas studies in
-                subsequent Langley campaigns.
+                <strong>Campaign-driven model selection (TBD).</strong>
+                Atmospheric modeling choices will be determined per campaign—spanning winter
+                weather dynamics in NURTURE through future Langley-based aerosol, cloud, radiation,
+                and atmospheric composition deployments.
               </li>
               <li>
-                <strong>Attribution, provenance &amp; Artificial Intelligence (AI) / Machine Learning (ML) readiness.</strong>
-                Every cloud-native dataset will embed original instrument PI credits, NASA archive
-                DOIs, and SHA-256 input manifests so both traditional atmospheric analyses and
-                downstream AI/ML evaluation workflows preserve full scientific provenance.
+                <strong>Attribution &amp; Artificial Intelligence (AI) / Machine Learning (ML) readiness.</strong>
+                Every cloud store will carry original instrument PI credits, NASA archive DOIs, and
+                SHA-256 manifests so both conventional atmospheric research and cloud-scale AI/ML
+                workflows preserve full provenance.
               </li>
             </ul>
           </section>
@@ -586,10 +601,46 @@
           <section class="article-section" id="references">
             <h2>References &amp; standards</h2>
             <p>
-              Official NASA Langley Boeing 777 resources, airborne data archives, and cloud-native
-              geospatial specifications guiding this project:
+              Cloud-native geospatial standards, ARCO distribution platforms, and official NASA
+              Langley Boeing 777 resources guiding this project:
             </p>
             <div class="resource-columns">
+              <div class="resource-group">
+                <h3>Cloud-optimized geospatial &amp; ARCO</h3>
+                <ul class="resource-list">
+                  <li>
+                    <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Optimized Geospatial Formats Guide</a>
+                    <span class="resource-note">
+                      Primary technical reference for ARCO formats:
+                      <a href="https://guide.cloudnativegeo.org/decision-framework/index.html" rel="noopener noreferrer">Decision Framework</a>,
+                      <a href="https://guide.cloudnativegeo.org/zarr/intro.html" rel="noopener noreferrer">Zarr</a>,
+                      <a href="https://guide.cloudnativegeo.org/zarr/virtual-zarr.html" rel="noopener noreferrer">Virtual Zarr</a>,
+                      <a href="https://guide.cloudnativegeo.org/geoparquet/index.html" rel="noopener noreferrer">GeoParquet</a>,
+                      <a href="https://guide.cloudnativegeo.org/cloud-optimized-geotiffs/intro.html" rel="noopener noreferrer">COG</a>,
+                      and <a href="https://guide.cloudnativegeo.org/cookbooks/zarr-stac-report/index.html" rel="noopener noreferrer">Zarr + STAC</a>.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://www.earthmover.io/" rel="noopener noreferrer">Earthmover (earthmover.io)</a>
+                    &amp;
+                    <a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a>
+                    <span class="resource-note">
+                      Cloud-native scientific data distribution platform and open-source
+                      transactional storage engine for versioned Zarr array repositories.
+                    </span>
+                  </li>
+                  <li>
+                    <a href="https://zarr.dev/" rel="noopener noreferrer">Zarr</a>
+                    &amp;
+                    <a href="https://stacspec.org/" rel="noopener noreferrer">STAC Specification</a>
+                    <span class="resource-note">
+                      Open specifications for chunked N-dimensional arrays and spatiotemporal
+                      dataset discovery catalogs.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
               <div class="resource-group">
                 <h3>NASA Langley &amp; Boeing 777 airborne science</h3>
                 <ul class="resource-list">
@@ -599,8 +650,8 @@
                       rel="noopener noreferrer"
                     >NASA's 777 Aircraft Returns Home with Science Flights on the Horizon</a>
                     <span class="resource-note">
-                      Official NASA Langley Research Center feature detailing B777 capabilities,
-                      structural upgrades, DC-8 succession, and the inaugural NURTURE mission.
+                      Official NASA Langley feature detailing B777 capabilities, structural
+                      upgrades, DC-8 succession, and the inaugural NURTURE mission.
                     </span>
                   </li>
                   <li>
@@ -627,60 +678,95 @@
                   </li>
                 </ul>
               </div>
-
-              <div class="resource-group">
-                <h3>ARCO, Earthmover &amp; cloud-native standards</h3>
-                <ul class="resource-list">
-                  <li>
-                    <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Optimized Geospatial Formats Guide</a>
-                    <span class="resource-note">
-                      Community reference for ARCO formats, including
-                      <a href="https://guide.cloudnativegeo.org/decision-framework/index.html" rel="noopener noreferrer">Format Decision Framework</a>,
-                      <a href="https://guide.cloudnativegeo.org/zarr/intro.html" rel="noopener noreferrer">Zarr</a>,
-                      <a href="https://guide.cloudnativegeo.org/zarr/virtual-zarr.html" rel="noopener noreferrer">Virtual Zarr</a>,
-                      <a href="https://guide.cloudnativegeo.org/geoparquet/index.html" rel="noopener noreferrer">GeoParquet</a>,
-                      and <a href="https://guide.cloudnativegeo.org/cookbooks/zarr-stac-report/index.html" rel="noopener noreferrer">Zarr + STAC</a>.
-                    </span>
-                  </li>
-                  <li>
-                    <a href="https://www.earthmover.io/" rel="noopener noreferrer">Earthmover</a>
-                    &amp;
-                    <a href="https://icechunk.io/" rel="noopener noreferrer">Icechunk</a>
-                    <span class="resource-note">
-                      Cloud-native scientific data platform and open-source transactional storage
-                      engine for versioned Zarr array repositories.
-                    </span>
-                  </li>
-                  <li>
-                    <a href="https://zarr.dev/" rel="noopener noreferrer">Zarr</a>
-                    &amp;
-                    <a href="https://stacspec.org/" rel="noopener noreferrer">STAC Specification</a>
-                    <span class="resource-note">
-                      Open community specifications for chunked N-dimensional arrays and
-                      spatiotemporal dataset discovery catalogs.
-                    </span>
-                  </li>
-                  <li>
-                    <a href="https://github.com/broomfield-digital/MPAS-GOCART2G" rel="noopener noreferrer">broomfield-digital/MPAS-GOCART2G</a>
-                    <span class="resource-note">
-                      Broomfield Digital LLC's public coupled atmospheric-aerosol model fork used for
-                      global and regionally refined simulations.
-                    </span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </section>
 
           <section class="article-section" id="acronyms">
             <h2>Acronyms &amp; definitions</h2>
             <p>
-              Organized hierarchically by NASA airborne platform, atmospheric modeling stack,
-              cloud-native data architecture, and scientific provenance—from umbrella organizations
-              and specifications down to concrete formats and tools:
+              Organized hierarchically by cloud-optimized geospatial architecture, NASA airborne
+              platform and archives, and provenance standards—from umbrella paradigms and agencies
+              down to specific formats and properties:
             </p>
 
             <div class="glossary-tree">
+              <div class="glossary-group">
+                <h3 class="glossary-group-title">Cloud-optimized geospatial &amp; ARCO architecture</h3>
+                <div class="glossary-subgroups">
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Cloud-native data paradigm</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>ARCO</dt>
+                        <dd>Analysis-Ready, Cloud-Optimized — pre-processed, chunked cloud storage architecture enabling direct streaming and parallel analysis without bulk downloads.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Multidimensional array stack &amp; transactional versioning</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>Zarr</dt>
+                        <dd>Open community specification for chunked, compressed N-dimensional arrays stored on cloud object storage.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>Icechunk</dt>
+                        <dd>Open-source transactional storage engine for Zarr (developed by Earthmover) providing Git-like snapshots, branching, and virtual chunk pointers.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>ACID</dt>
+                        <dd>Atomicity, Consistency, Isolation, and Durability — database transaction guarantees enforced by Icechunk for safe concurrent updates.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Archival array formats (virtualized inputs)</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>NetCDF4</dt>
+                        <dd>Network Common Data Form, Version 4 — self-describing Earth-science array file standard built atop HDF5.</dd>
+                      </div>
+                      <div class="glossary-item">
+                        <dt>HDF5</dt>
+                        <dd>Hierarchical Data Format, Version 5 — underlying binary scientific data container commonly used for airborne remote-sensing files.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Columnar geospatial vector trajectories</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>GeoParquet</dt>
+                        <dd>Cloud-native columnar geospatial vector encoding built on Apache Parquet for efficient flight-track and point-observation queries.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Cloud-native 2D raster imagery</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>COG</dt>
+                        <dd>Cloud-Optimized GeoTIFF — internally tiled GeoTIFF with multiscale overviews enabling partial range reads and web-scale visualization.</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div class="glossary-subgroup">
+                    <h4 class="glossary-subgroup-title">Dataset discovery catalog</h4>
+                    <dl class="glossary-items">
+                      <div class="glossary-item">
+                        <dt>STAC</dt>
+                        <dd>SpatioTemporal Asset Catalogs — open metadata specification indexing spatial and temporal collections, flight items, and cloud assets.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+
               <div class="glossary-group">
                 <h3 class="glossary-group-title">NASA airborne science platform &amp; archives</h3>
                 <div class="glossary-subgroups">
@@ -723,7 +809,7 @@
                   </div>
 
                   <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Campaign data archive &amp; airborne file standard</h4>
+                    <h4 class="glossary-subgroup-title">Campaign archive &amp; airborne file standard</h4>
                     <dl class="glossary-items">
                       <div class="glossary-item">
                         <dt>ASDC</dt>
@@ -739,133 +825,24 @@
               </div>
 
               <div class="glossary-group">
-                <h3 class="glossary-group-title">Atmospheric modeling &amp; evaluation stack</h3>
+                <h3 class="glossary-group-title">Project scope, provenance &amp; downstream workflows</h3>
                 <div class="glossary-subgroups">
                   <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Coupled atmospheric–aerosol simulation system</h4>
-                    <div class="glossary-leaf-groups">
-                      <div class="glossary-leaf-group">
-                        <h5 class="glossary-leaf-title">Public coupled model fork</h5>
-                        <dl class="glossary-items">
-                          <div class="glossary-item">
-                            <dt>MPAS-GOCART2G</dt>
-                            <dd>Broomfield Digital LLC's public coupled atmospheric-aerosol model fork supporting variable-resolution campaign simulations.</dd>
-                          </div>
-                        </dl>
-                      </div>
-                      <div class="glossary-leaf-group">
-                        <h5 class="glossary-leaf-title">Unstructured dynamical core</h5>
-                        <dl class="glossary-items">
-                          <div class="glossary-item">
-                            <dt>MPAS-A</dt>
-                            <dd>Model for Prediction Across Scales–Atmosphere — global non-hydrostatic spherical Voronoi-mesh atmospheric model.</dd>
-                          </div>
-                        </dl>
-                      </div>
-                      <div class="glossary-leaf-group">
-                        <h5 class="glossary-leaf-title">Bulk aerosol physics module</h5>
-                        <dl class="glossary-items">
-                          <div class="glossary-item">
-                            <dt>GOCART-2G</dt>
-                            <dd>Goddard Chemistry Aerosol Radiation and Transport, Second Generation — multi-component bulk aerosol module.</dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Model–observation evaluation stack</h4>
+                    <h4 class="glossary-subgroup-title">Model selection status</h4>
                     <dl class="glossary-items">
                       <div class="glossary-item">
-                        <dt>DAVINCI</dt>
-                        <dd>Data Analysis and Visual Intelligence for Climate/Chemistry — atmospheric model evaluation and visualization framework built on MONET.</dd>
-                      </div>
-                      <div class="glossary-item">
-                        <dt>MONET</dt>
-                        <dd>Model and Observation Evaluation Toolkit — underlying Python architecture for pairing atmospheric models with observations.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-
-              <div class="glossary-group">
-                <h3 class="glossary-group-title">Analysis-Ready, Cloud-Optimized data architecture</h3>
-                <div class="glossary-subgroups">
-                  <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Cloud-native data paradigm</h4>
-                    <dl class="glossary-items">
-                      <div class="glossary-item">
-                        <dt>ARCO</dt>
-                        <dd>Analysis-Ready, Cloud-Optimized — pre-processed, chunked cloud storage architecture enabling direct streaming and parallel computation without bulk file downloads.</dd>
+                        <dt>TBD</dt>
+                        <dd>To Be Determined — atmospheric simulation models and configurations will be selected per upcoming campaign.</dd>
                       </div>
                     </dl>
                   </div>
 
-                  <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Multidimensional array storage &amp; transactional versioning</h4>
-                    <dl class="glossary-items">
-                      <div class="glossary-item">
-                        <dt>Zarr</dt>
-                        <dd>Open community specification for chunked, compressed N-dimensional arrays stored over cloud object storage.</dd>
-                      </div>
-                      <div class="glossary-item">
-                        <dt>Icechunk</dt>
-                        <dd>Open-source transactional storage engine for Zarr (developed by Earthmover) providing Git-like snapshots, branching, and virtual chunk pointers.</dd>
-                      </div>
-                      <div class="glossary-item">
-                        <dt>ACID</dt>
-                        <dd>Atomicity, Consistency, Isolation, and Durability — database transaction guarantees enforced by Icechunk for safe concurrent updates.</dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Archival array formats (virtualized inputs)</h4>
-                    <dl class="glossary-items">
-                      <div class="glossary-item">
-                        <dt>NetCDF4</dt>
-                        <dd>Network Common Data Form, Version 4 — self-describing Earth-science array file standard built atop HDF5.</dd>
-                      </div>
-                      <div class="glossary-item">
-                        <dt>HDF5</dt>
-                        <dd>Hierarchical Data Format, Version 5 — underlying binary scientific data container commonly used for satellite and airborne remote-sensing files.</dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Columnar geospatial flight-track tables</h4>
-                    <dl class="glossary-items">
-                      <div class="glossary-item">
-                        <dt>GeoParquet</dt>
-                        <dd>Cloud-native columnar geospatial vector encoding built on Apache Parquet for efficient flight-track and point-observation queries.</dd>
-                      </div>
-                    </dl>
-                  </div>
-
-                  <div class="glossary-subgroup">
-                    <h4 class="glossary-subgroup-title">Dataset discovery catalog</h4>
-                    <dl class="glossary-items">
-                      <div class="glossary-item">
-                        <dt>STAC</dt>
-                        <dd>SpatioTemporal Asset Catalogs — open metadata specification for indexing spatial and temporal collections, flight items, and cloud assets.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-
-              <div class="glossary-group">
-                <h3 class="glossary-group-title">Time standards, provenance &amp; downstream workflows</h3>
-                <div class="glossary-subgroups">
                   <div class="glossary-subgroup">
                     <h4 class="glossary-subgroup-title">Standard time coordinate</h4>
                     <dl class="glossary-items">
                       <div class="glossary-item">
                         <dt>UTC</dt>
-                        <dd>Coordinated Universal Time — common timestamp coordinate aligning aircraft observations and atmospheric model output.</dd>
+                        <dd>Coordinated Universal Time — common timestamp coordinate aligning aircraft observations and model output.</dd>
                       </div>
                     </dl>
                   </div>
@@ -927,7 +904,7 @@
           <a href="../fast-ode/index.html">Fast ODE Solver</a>
           <a href="./index.html" aria-current="page">Langley B777 Campaigns</a>
           <a href="https://guide.cloudnativegeo.org/" rel="noopener noreferrer">Cloud-Native Geospatial Guide</a>
-          <a href="https://www.earthmover.io/" rel="noopener noreferrer">Earthmover</a>
+          <a href="https://www.earthmover.io/" rel="noopener noreferrer">earthmover.io</a>
         </nav>
       </div>
     </footer>
